@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { PhotoItem } from "@/types/portfolio";
 import { ScenePlaceholder } from "@/components/ScenePlaceholder";
@@ -32,7 +33,7 @@ function ViewerStageMedia({ item }: { item: PhotoItem }) {
           onPlaying={() => setBuffering(false)}
           onCanPlay={() => setBuffering(false)}
           onWaiting={() => setBuffering(true)}
-          className="block h-full w-full bg-[rgba(17,24,39,0.2)] object-contain"
+          className="block h-full w-full bg-[#121215] object-contain"
         />
       </div>
     );
@@ -48,7 +49,7 @@ function ViewerStageMedia({ item }: { item: PhotoItem }) {
           sizes="(max-width: 768px) 95vw, 768px"
           draggable={false}
           onError={() => setImgError(true)}
-          className="block h-full w-full bg-[rgba(17,24,39,0.2)] object-contain"
+          className="block h-full w-full bg-[#121215] object-contain"
           priority
         />
       </div>
@@ -59,7 +60,7 @@ function ViewerStageMedia({ item }: { item: PhotoItem }) {
     <ScenePlaceholder
       scene={item.scene}
       label={`Placeholder: ${item.title}`}
-      className="block h-full w-full bg-[rgba(17,24,39,0.2)] opacity-80"
+      className="block h-full w-full bg-[#121215] opacity-80"
     />
   );
 }
@@ -173,23 +174,23 @@ export function PhotoViewer({
       className="fixed inset-0 z-[95]"
     >
       <motion.div
-        initial={prefersReduced ? { scale: 1 } : { scale: 0.98 }}
-        animate={{ scale: 1 }}
+        initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={
           prefersReduced
             ? { duration: 0 }
-            : { type: "spring", stiffness: 400, damping: 30 }
+            : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
         }
         onClick={onClose}
-        className="absolute top-0 right-0 left-0 h-full overflow-hidden backdrop-blur-[16px] sm:h-[90vh] sm:rounded-[8px] md:h-[min(620px,100%)] md:rounded-[12px]"
+        className="absolute top-0 right-0 left-0 h-full overflow-hidden backdrop-blur-md sm:h-[90vh] sm:rounded-[12px] md:h-[min(620px,100%)] md:rounded-[16px]"
       >
         <div
           className="relative flex h-full items-center justify-center p-2 sm:p-3 md:p-4"
           style={{ backgroundColor: "var(--viewer-bg)" }}
         >
-          {/* Position counter pill */}
+          {/* Position counter */}
           <div
-            className="absolute top-3 left-3 z-[2] rounded-full px-3 py-1.5 text-[12px] font-medium tabular-nums backdrop-blur-[6px]"
+            className="absolute top-4 left-4 z-[2] flex h-9 items-center rounded-[8px] border border-white/[0.09] px-3 text-[12px] font-medium tabular-nums"
             style={{
               backgroundColor: "var(--viewer-ctrl-bg)",
               color: "var(--viewer-ctrl-fg)",
@@ -203,15 +204,13 @@ export function PhotoViewer({
               type="button"
               onClick={goPrev}
               aria-label="Foto sebelumnya"
-              className="absolute left-3 z-[2] hidden h-11 w-11 cursor-pointer place-items-center rounded-full border-0 backdrop-blur-[6px] transition-transform duration-150 hover:scale-105 active:scale-95 sm:grid"
+              className="absolute left-4 z-[2] hidden h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-white/[0.09] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98] sm:grid"
               style={{
                 backgroundColor: "var(--viewer-ctrl-bg)",
                 color: "var(--viewer-ctrl-fg)",
               }}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
+              <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           )}
 
@@ -220,13 +219,13 @@ export function PhotoViewer({
             initial={
               prefersReduced
                 ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: 20, scale: 0.97 }
+                : { opacity: 0, y: 10, scale: 0.99 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={
               prefersReduced
                 ? { duration: 0 }
-                : { type: "spring", stiffness: 500, damping: 30, mass: 0.5 }
+                : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
             }
             onClick={(e) => {
               e.stopPropagation();
@@ -234,30 +233,30 @@ export function PhotoViewer({
             }}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative aspect-[16/9] max-h-[70vh] w-full max-w-[95%] cursor-pointer overflow-hidden rounded-[8px] shadow-[0_30px_80px_rgba(0,0,0,0.5)] sm:max-w-[80%] md:max-w-[768px]"
+            className="relative aspect-[16/9] max-h-[70vh] w-full max-w-[95%] cursor-pointer overflow-hidden rounded-[8px] border border-white/[0.09] sm:max-w-[80%] md:max-w-[768px]"
             style={{
               background: isDarkStage
-                ? "linear-gradient(135deg, #3f3f46, #0a0a0b)"
-                : "linear-gradient(135deg, var(--tile-a), var(--tile-b))",
+                ? "linear-gradient(180deg, #27272c, #121215)"
+                : "linear-gradient(180deg, var(--tile-a), var(--tile-b))",
             }}
           >
             <ViewerStageMedia item={current} />
 
             <div
-              className="pointer-events-none absolute right-0 bottom-0 left-0 p-2 text-white sm:p-3 md:p-4"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 p-3 text-[#fafafa] sm:p-4"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent)",
+                  "linear-gradient(to top, rgba(9, 9, 11, 0.8), transparent)",
               }}
             >
-              <h3 className="m-0 font-display text-[16px] font-semibold leading-[1.3] sm:text-[18px] md:text-[20px]">
+              <h3 className="m-0 font-display text-[16px] font-medium leading-[1.3] sm:text-[18px]">
                 {current.title}
               </h3>
-              <p className="m-0 mt-1 text-[12px] text-white/85 sm:text-[14px]">
+              <p className="m-0 mt-1 text-[13px] text-white/85 sm:text-[14px]">
                 {current.desc}
               </p>
               {current.meta && (
-                <p className="m-0 mt-1 text-[11px] text-white/65">
+                <p className="m-0 mt-1 text-[12px] text-[#9898a2]">
                   {current.meta}
                 </p>
               )}
@@ -269,15 +268,13 @@ export function PhotoViewer({
               type="button"
               onClick={goNext}
               aria-label="Foto berikutnya"
-              className="absolute right-3 z-[2] hidden h-11 w-11 cursor-pointer place-items-center rounded-full border-0 backdrop-blur-[6px] transition-transform duration-150 hover:scale-105 active:scale-95 sm:grid"
+              className="absolute right-4 z-[2] hidden h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-white/[0.09] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98] sm:grid"
               style={{
                 backgroundColor: "var(--viewer-ctrl-bg)",
                 color: "var(--viewer-ctrl-fg)",
               }}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
+              <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -290,15 +287,13 @@ export function PhotoViewer({
             onClose();
           }}
           aria-label="Tutup"
-          className="absolute top-3 right-3 z-[3] grid h-11 w-11 cursor-pointer place-items-center rounded-full border-0 backdrop-blur-[4px] transition-transform duration-150 hover:scale-105 active:scale-95"
+          className="absolute top-4 right-4 z-[3] grid h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-white/[0.09] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98]"
           style={{
             backgroundColor: "var(--viewer-ctrl-bg)",
             color: "var(--viewer-ctrl-fg)",
           }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
+          <X size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </motion.div>
 

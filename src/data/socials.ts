@@ -3,8 +3,8 @@ import type { SocialAccount } from "@/types/portfolio";
 export const SOCIAL_HEADER = {
   heading: "Ikuti perjalanan saya",
   description:
-    "Cerita di balik karya, foto harian, dan catatan santai ada di media sosial saya.",
-  hint: "Arahkan kursor atau ketuk kartu untuk membaliknya.",
+    "Cerita di balik karya, foto harian, dan catatan santai di media sosial",
+  hint: "Arahkan kursor atau ketuk kartu untuk membalik",
 } as const;
 
 /**

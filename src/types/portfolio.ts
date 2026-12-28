@@ -19,7 +19,7 @@ export interface ProfileData {
   siteTitle: string;
   siteDescription: string;
   loaderLabel: string;
-  heroGreeting: string;
+  heroHeadline: string;
   heroLead: string;
   heroPrimaryCta: { label: string; href: string };
   heroSecondaryCta: { label: string; href: string };

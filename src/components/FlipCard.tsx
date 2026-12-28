@@ -30,7 +30,7 @@ function PlatformIcon({
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         className={className}
@@ -80,11 +80,6 @@ export function FlipCard({ account }: FlipCardProps) {
     }
   };
 
-  const avatarGradient =
-    account.id === "instagram"
-      ? "linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af)"
-      : "linear-gradient(135deg, #25f4ee, #161618 45%, #fe2c55)";
-
   return (
     <div
       tabIndex={0}
@@ -95,69 +90,66 @@ export function FlipCard({ account }: FlipCardProps) {
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       className={cn(
-        "flip-card h-[330px] w-[250px] cursor-pointer rounded-[20px]",
+        "flip-card h-[320px] w-[256px] cursor-pointer rounded-[16px]",
         flipped && "is-flipped"
       )}
     >
       <div className="flip-card-inner relative h-full w-full">
         {/* Front Face */}
         <div
-          className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[20px] border border-white/10 px-[22px] py-7"
+          className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[16px] border border-white/[0.09] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
           style={{
-            background: "linear-gradient(135deg, #1c1c21, #0f0f12)",
+            background: "linear-gradient(180deg, #17171b, #111114)",
           }}
         >
-          <div
-            className="relative mb-5 grid h-24 w-24 place-items-center overflow-hidden rounded-full text-white shadow-[0_0_0_3px_rgba(255,255,255,0.12)]"
-            style={{ background: avatarGradient }}
-          >
+          <div className="relative mb-5 grid h-20 w-20 place-items-center overflow-hidden rounded-full border border-white/[0.12] bg-[#1e1e24] text-[#fafafa]">
             {account.img ? (
               <Image
                 src={account.img}
                 alt={`Foto profil ${account.name}`}
                 fill
-                sizes="96px"
+                sizes="80px"
                 className="object-cover"
               />
             ) : (
-              <PlatformIcon id={account.id} className="h-[42px] w-[42px]" />
+              <PlatformIcon id={account.id} className="h-7 w-7" />
             )}
           </div>
-          <h3 className="m-0 font-display text-[22px] font-bold leading-[1.2] tracking-[-0.01em]">
+          <h3 className="m-0 font-display text-[20px] font-medium leading-[1.25] text-[#fafafa]">
             {account.name}
           </h3>
-          <p className="m-0 mt-1 text-[15px] text-[#a1a1aa]">@{account.user}</p>
+          <p className="m-0 mt-1 text-[14px] text-[#9898a2]">@{account.user}</p>
         </div>
 
         {/* Back Face */}
         <div
-          className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-between rounded-[20px] border border-white/10 px-[22px] py-7"
+          className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-between rounded-[16px] border border-white/[0.09] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
           style={{
-            background: "linear-gradient(315deg, #1c1c21, #0f0f12)",
+            background: "linear-gradient(180deg, #17171b, #111114)",
           }}
         >
-          <p className="m-0 text-[14px] leading-[1.6] text-[#c9c9d0]">
+          <p className="m-0 text-[14px] leading-[1.6] text-[#c4c4cc]">
             {account.bio}
           </p>
 
-          <div className="flex w-full justify-between px-[6px]">
+          <div className="flex w-full justify-between px-2">
             <div>
-              <b className="block font-display text-[18px] font-bold tabular-nums">
+              <b className="block font-display text-[20px] font-medium tabular-nums text-[#fafafa]">
                 {formatStatCount(account.stats.following)}
               </b>
-              <span className="text-[12px] text-[#a1a1aa]">Mengikuti</span>
+              <span className="text-[12px] text-[#9898a2]">Mengikuti</span>
             </div>
             <div>
-              <b className="block font-display text-[18px] font-bold tabular-nums">
+              <b className="block font-display text-[20px] font-medium tabular-nums text-[#fafafa]">
                 {formatStatCount(account.stats.followers)}
               </b>
-              <span className="text-[12px] text-[#a1a1aa]">Pengikut</span>
+              <span className="text-[12px] text-[#9898a2]">Pengikut</span>
             </div>
             <div>
-              <b className="block font-display text-[18px] font-bold tabular-nums">
+              <b className="block font-display text-[20px] font-medium tabular-nums text-[#fafafa]">
                 {formatStatCount(account.stats.posts)}
               </b>
-              <span className="text-[12px] text-[#a1a1aa]">
+              <span className="text-[12px] text-[#9898a2]">
                 {account.postLabel}
               </span>
             </div>
@@ -167,9 +159,9 @@ export function FlipCard({ account }: FlipCardProps) {
             href={account.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-[11px] text-[14px] font-medium text-[#09090b] no-underline transition-all duration-200 hover:scale-[1.03] hover:bg-[#e4e4e7]"
+            className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#fafafa] px-5 text-[14px] font-medium text-[#09090b] no-underline transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#e4e4e7] active:scale-[0.98]"
           >
-            <PlatformIcon id={account.id} className="h-[18px] w-[18px]" />
+            <PlatformIcon id={account.id} className="h-4 w-4" />
             Ikuti di {account.label}
           </a>
         </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Check, Copy } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 export function About() {
@@ -110,9 +111,9 @@ export function About() {
       ref={sectionRef}
       id="tentang"
       aria-label="Tentang saya"
-      className="border-t border-white/10"
+      className="border-t border-white/[0.09]"
     >
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-[56px] px-6 py-[110px] min-[900px]:grid-cols-[4fr_7fr] min-[900px]:gap-[88px]">
+      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-12 px-6 py-24 min-[900px]:grid-cols-[4fr_7fr] min-[900px]:gap-20 min-[900px]:py-28">
         <figure
           className="m-0 w-full max-w-[380px] min-[900px]:sticky min-[900px]:top-24"
           style={{
@@ -122,17 +123,11 @@ export function About() {
                 : "inset(0 0 0% 0)",
             transition:
               shutterState === "revealed"
-                ? "clip-path 1.1s cubic-bezier(0.16, 1, 0.3, 1)"
+                ? "clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1)"
                 : "none",
           }}
         >
-          <div
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px]"
-            style={{
-              background:
-                "radial-gradient(80% 55% at 75% 8%, rgba(255, 205, 117, 0.32), transparent), linear-gradient(160deg, #3f3f46, #18181b)",
-            }}
-          >
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] border border-white/[0.09] bg-[#121215]">
             {PROFILE.aboutPhoto ? (
               <Image
                 src={PROFILE.aboutPhoto}
@@ -150,35 +145,35 @@ export function About() {
                 role="img"
                 aria-label="Placeholder foto profil"
               >
-                <circle cx="50" cy="50" r="17" fill="#fff" fillOpacity=".5" />
+                <circle cx="50" cy="50" r="17" fill="#fff" fillOpacity=".35" />
                 <path
                   d="M14 125c0-27 16-41 36-41s36 14 36 41z"
                   fill="#fff"
-                  fillOpacity=".5"
+                  fillOpacity=".35"
                 />
               </svg>
             )}
           </div>
-          <figcaption className="mt-3 text-[14px] text-[#a1a1aa]">
+          <figcaption className="mt-3 text-[13px] text-[#9898a2]">
             {PROFILE.aboutCaption}
           </figcaption>
         </figure>
 
         <div>
-          <h2 className="m-0 mb-10 text-balance font-display text-[clamp(30px,4.4vw,52px)] font-bold leading-[1.08] tracking-[-0.03em]">
+          <h2 className="m-0 mb-8 text-balance font-display text-[clamp(28px,3.6vw,40px)] font-medium leading-[1.15] tracking-[-0.02em] text-[#fafafa]">
             {PROFILE.aboutHeading}
           </h2>
 
           {PROFILE.aboutParagraphs.map((paragraph, idx) => (
             <p
               key={idx}
-              className="m-0 mb-5 max-w-[62ch] text-[17px] leading-[1.7] text-[#c9c9d0]"
+              className="m-0 mb-4 max-w-[62ch] text-[16px] leading-[1.7] text-[#c4c4cc]"
             >
               {paragraph}
             </p>
           ))}
 
-          <ul className="mt-11 mb-0 list-none border-t border-white/10 p-0">
+          <ul className="mt-10 mb-0 list-none border-t border-white/[0.09] p-0">
             {PROFILE.facts.map((fact) => {
               const isMailto = fact.href?.startsWith("mailto:");
               const isCopied = copiedValue === fact.value;
@@ -186,14 +181,14 @@ export function About() {
               return (
                 <li
                   key={fact.label}
-                  className="grid grid-cols-[7rem_1fr] items-center gap-4 border-b border-white/10 py-4 text-[16px] sm:grid-cols-[8.5rem_1fr]"
+                  className="grid grid-cols-[7rem_1fr] items-center gap-4 border-b border-white/[0.09] py-4 text-[15px] sm:grid-cols-[8rem_1fr]"
                 >
-                  <span className="text-[#a1a1aa]">{fact.label}</span>
+                  <span className="text-[#9898a2]">{fact.label}</span>
                   {fact.href ? (
                     <div className="flex flex-wrap items-center gap-3">
                       <a
                         href={fact.href}
-                        className="underline decoration-[rgba(255,205,117,0.6)] decoration-1 underline-offset-4 transition-colors duration-200 hover:text-[#ffcd75]"
+                        className="underline decoration-[rgba(255,205,117,0.6)] decoration-1 underline-offset-4 transition-colors duration-150 hover:text-[#ffcd75]"
                       >
                         {fact.value}
                       </a>
@@ -203,21 +198,26 @@ export function About() {
                             type="button"
                             onClick={() => handleCopyEmail(fact.value)}
                             aria-label={`Salin alamat email ${fact.value}`}
-                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[12px] font-medium text-[#e4e4e7] transition-colors hover:bg-white/[0.12]"
+                            className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[8px] border border-white/[0.09] bg-[#1a1a1f] px-3 text-[12px] font-medium text-[#fafafa] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98]"
                           >
                             {isCopied ? (
                               <>
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffcd75" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                  <path d="M20 6L9 17l-5-5" />
-                                </svg>
+                                <Check
+                                  size={16}
+                                  strokeWidth={1.5}
+                                  className="text-[#ffcd75]"
+                                  aria-hidden="true"
+                                />
                                 <span className="text-[#ffcd75]">Tersalin</span>
                               </>
                             ) : (
                               <>
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
+                                <Copy
+                                  size={16}
+                                  strokeWidth={1.5}
+                                  className="text-[#9898a2]"
+                                  aria-hidden="true"
+                                />
                                 <span>Salin</span>
                               </>
                             )}

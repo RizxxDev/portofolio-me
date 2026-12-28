@@ -6,25 +6,22 @@ export function GallerySection() {
     <section
       id="galeri"
       aria-labelledby="galeri-h"
-      className="border-t border-white/10"
+      className="border-t border-white/[0.09]"
       style={{
         backgroundColor: "var(--g-bg)",
         color: "var(--g-fg)",
       }}
     >
-      <div className="mx-auto w-full max-w-[1280px] px-6 pt-[100px] pb-[110px]">
-        <div className="mb-16 text-center">
+      <div className="mx-auto w-full max-w-[1280px] px-6 py-24 min-[720px]:py-28">
+        <div className="mb-14 text-center">
           <h2
             id="galeri-h"
-            className="m-0 font-display text-[clamp(34px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.03em]"
+            className="m-0 font-display text-[clamp(28px,3.6vw,40px)] font-medium leading-[1.15] tracking-[-0.02em]"
           >
-            <u className="decoration-2 underline-offset-[5px]">
-              {GALLERY_HEADER.underlinedWord}
-            </u>{" "}
-            {GALLERY_HEADER.headingSuffix}
+            {GALLERY_HEADER.heading}
           </h2>
           <p
-            className="mx-auto mt-[14px] mb-0 max-w-[46ch] text-[17px]"
+            className="mx-auto mt-4 mb-0 max-w-[46ch] text-[16px]"
             style={{ color: "var(--g-muted)" }}
           >
             {GALLERY_HEADER.description}

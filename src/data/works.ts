@@ -3,7 +3,7 @@ import type { WorkProject } from "@/types/portfolio";
 export const WORKS_HEADER = {
   heading: "Karya & eksperimen web",
   description:
-    "Beberapa antarmuka, alat kecil, dan eksplorasi web yang pernah saya rancang dan bangun.",
+    "Beberapa antarmuka, alat kecil, dan eksplorasi web yang pernah saya rancang dan bangun",
 } as const;
 
 /**

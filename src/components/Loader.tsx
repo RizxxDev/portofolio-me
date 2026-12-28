@@ -112,26 +112,26 @@ export function Loader({ onReady }: LoaderProps) {
     <div
       id="loader"
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#09090b] text-[#fafafa] transition-transform duration-[230ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
+      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#09090b] text-[#fafafa] transition-transform duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
       style={{
-        paddingTop: "max(28px, env(safe-area-inset-top, 0px))",
-        paddingBottom: "max(28px, env(safe-area-inset-bottom, 0px))",
-        paddingLeft: "28px",
-        paddingRight: "28px",
+        paddingTop: "max(32px, env(safe-area-inset-top, 0px))",
+        paddingBottom: "max(32px, env(safe-area-inset-bottom, 0px))",
+        paddingLeft: "32px",
+        paddingRight: "32px",
         transform: phase === "lifting" ? "translateY(-100%)" : "translateY(0)",
       }}
     >
-      <div className="font-display text-[15px] font-medium text-[#a1a1aa]">
+      <div className="font-display text-[15px] font-medium text-[#9898a2]">
         {PROFILE.loaderLabel}
       </div>
       <div>
         <div
           ref={countRef}
-          className="font-display text-[clamp(96px,28vw,260px)] font-bold leading-[0.85] tracking-[-0.05em] tabular-nums"
+          className="font-display text-[clamp(88px,24vw,220px)] font-medium leading-[0.88] tracking-[-0.04em] tabular-nums"
         >
           0
         </div>
-        <div className="mt-5 h-[2px] w-full bg-white/[0.12]">
+        <div className="mt-4 h-[2px] w-full bg-white/[0.10]">
           <span ref={barRef} className="block h-full w-0 bg-[#ffcd75]" />
         </div>
       </div>

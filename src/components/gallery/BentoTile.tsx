@@ -140,42 +140,38 @@ export function BentoTile({
       initial={
         prefersReduced
           ? { opacity: 1, y: 0, scale: 1 }
-          : { opacity: 0.01, y: 28, scale: 0.96 }
+          : { opacity: 0.01, y: 12, scale: 0.98 }
       }
       animate={
         isDragging
           ? { opacity: 1, x: dragOffset.dx, y: dragOffset.dy, scale: 1 }
           : { opacity: 1, x: 0, y: 0, scale: 1 }
       }
-      whileHover={!prefersReduced && !isDragging ? { scale: 1.02 } : undefined}
       transition={
         prefersReduced
           ? { duration: 0 }
           : isDragging
             ? { duration: 0 }
             : {
-                layout: { duration: 0.38, ease: [0.2, 0.8, 0.2, 1] },
-                x: { type: "spring", stiffness: 500, damping: 30 },
+                layout: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+                x: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
                 y: staggerDone
-                  ? { type: "spring", stiffness: 500, damping: 30 }
+                  ? { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
                   : {
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 26,
-                      delay: Math.min(index, 10) * 0.045,
+                      duration: 0.34,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: Math.min(index, 6) * 0.045,
                     },
                 opacity: {
                   duration: 0.28,
-                  delay: staggerDone ? 0 : Math.min(index, 10) * 0.045,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: staggerDone ? 0 : Math.min(index, 6) * 0.045,
                 },
-                scale: staggerDone
-                  ? { type: "spring", stiffness: 420, damping: 28 }
-                  : {
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 26,
-                      delay: Math.min(index, 10) * 0.045,
-                    },
+                scale: {
+                  duration: 0.3,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: staggerDone ? 0 : Math.min(index, 6) * 0.045,
+                },
               }
       }
       tabIndex={0}
@@ -212,13 +208,13 @@ export function BentoTile({
         className="bento-overlay absolute inset-0 flex flex-col justify-end p-2 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-3 md:p-4"
         style={{
           background:
-            "linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4), transparent)",
+            "linear-gradient(to top, rgba(9, 9, 11, 0.82), rgba(9, 9, 11, 0.4), transparent)",
         }}
       >
-        <h3 className="m-0 line-clamp-1 font-display text-[12px] font-medium leading-[1.3] sm:text-[14px] md:text-[16px]">
+        <h3 className="m-0 line-clamp-1 font-display text-[13px] font-medium leading-[1.3] sm:text-[14px] md:text-[16px]">
           {item.title}
         </h3>
-        <p className="m-0 mt-[2px] line-clamp-2 text-[10px] text-white/70 sm:text-[12px] md:text-[14px]">
+        <p className="m-0 mt-1 line-clamp-2 text-[12px] text-white/75 sm:text-[13px] md:text-[14px]">
           {item.desc}
         </p>
       </div>

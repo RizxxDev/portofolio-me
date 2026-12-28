@@ -3,50 +3,52 @@
 :root {
   color-scheme: dark;
 
-  /* Core Studio Fotografer palette */
+  /* Core Studio Fotografer neutral ramp */
   --bg: #09090b;
+  --surface: #121215;
+  --ink-deep: #121215;
+  --ink-raised: #1a1a1f;
   --fg: #fafafa;
-  --muted: #a1a1aa;
-  --muted-body: #c9c9d0;
-  --graphite: #71717a;
-  --line: rgba(255, 255, 255, 0.1);
-  --glass: rgba(255, 255, 255, 0.05);
-  --ink-raised: #1c1c21;
-  --ink-deep: #0f0f12;
+  --muted-body: #c4c4cc;
+  --muted: #9898a2;
+  --graphite: #85858f;
+  --line: rgba(250, 250, 250, 0.09);
+  --glass: rgba(250, 250, 250, 0.05);
   --safelight: #ffcd75;
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Gallery & category page dark tokens (always Ink) */
   --g-bg: #09090b;
   --g-fg: #fafafa;
-  --g-muted: #a1a1aa;
-  --tile-a: #3f3f46;
-  --tile-b: #18181b;
-  --ct1: #ffffff;
-  --ct2: #e5e7eb;
-  --cd: #a1a1aa;
-  --viewer-bg: rgba(9, 9, 11, 0.84);
-  --viewer-ctrl-bg: rgba(39, 39, 42, 0.9);
-  --viewer-ctrl-fg: #f4f4f5;
+  --g-muted: #9898a2;
+  --tile-a: #27272c;
+  --tile-b: #141418;
+  --ct1: #fafafa;
+  --ct2: #c4c4cc;
+  --cd: #9898a2;
+  --viewer-bg: rgba(9, 9, 11, 0.9);
+  --viewer-ctrl-bg: #1a1a1f;
+  --viewer-ctrl-fg: #fafafa;
 
   /* shadcn/ui semantic mapping */
   --background: #09090b;
   --foreground: #fafafa;
-  --card: #1c1c21;
+  --card: #121215;
   --card-foreground: #fafafa;
-  --popover: #0f0f12;
+  --popover: #121215;
   --popover-foreground: #fafafa;
-  --primary: #ffffff;
+  --primary: #fafafa;
   --primary-foreground: #09090b;
-  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary: rgba(250, 250, 250, 0.08);
   --secondary-foreground: #e4e4e7;
-  --muted-surface: #1c1c21;
-  --muted-foreground: #a1a1aa;
+  --muted-surface: #1a1a1f;
+  --muted-foreground: #9898a2;
   --accent: #ffcd75;
   --accent-foreground: #09090b;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.12);
+  --border: rgba(250, 250, 250, 0.09);
+  --input: rgba(250, 250, 250, 0.12);
   --ring: #ffcd75;
-  --radius: 14px;
+  --radius: 12px;
 }
 
 @theme inline {
@@ -111,20 +113,20 @@ body {
 
 .skip-link:focus-visible {
   position: fixed;
-  top: max(14px, env(safe-area-inset-top, 0px));
-  left: 14px;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  left: 16px;
   z-index: 110;
   width: auto;
   height: auto;
   margin: 0;
   overflow: visible;
   clip: auto;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--safelight);
   color: var(--bg);
-  padding: 10px 18px;
+  padding: 8px 16px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -150,7 +152,7 @@ body {
   appearance: none;
   display: block;
   width: 100%;
-  height: 22px;
+  height: 24px;
   margin: 0;
   background: transparent;
   cursor: pointer;
@@ -161,8 +163,8 @@ body {
   border-radius: 4px;
   background: linear-gradient(
     90deg,
-    #ffffff var(--p, 0%),
-    rgba(255, 255, 255, 0.35) var(--p, 0%)
+    #fafafa var(--p, 0%),
+    rgba(250, 250, 250, 0.24) var(--p, 0%)
   );
 }
 
@@ -171,69 +173,64 @@ body {
   border-radius: 4px;
   background: linear-gradient(
     90deg,
-    #ffffff var(--p, 0%),
-    rgba(255, 255, 255, 0.35) var(--p, 0%)
+    #fafafa var(--p, 0%),
+    rgba(250, 250, 250, 0.24) var(--p, 0%)
   );
 }
 
 .mp-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #ffffff;
-  margin-top: -2.5px;
+  background: #fafafa;
+  margin-top: -3px;
   border: 0;
 }
 
 .mp-range::-moz-range-thumb {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #fafafa;
   border: 0;
 }
 
 .mp-vol::-webkit-slider-thumb {
-  width: 26px;
-  height: 26px;
-  margin-top: -11px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .mp-vol::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
-/* Category cards sibling spotlight dimming */
+/* Category cards sibling focus dimming (no scale/blur) */
 .gallery-card {
-  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+  transition: opacity 180ms var(--ease-unslop),
+    border-color 180ms var(--ease-unslop);
 }
 
 @media (hover: hover) {
   .gallery-cards:hover .gallery-card:not(:hover) {
-    transform: scale(0.97);
-    opacity: 0.6;
-    filter: blur(2px);
+    opacity: 0.72;
   }
   .gallery-card:hover {
-    transform: scale(1.05);
-    z-index: 2;
+    border-color: rgba(250, 250, 250, 0.24);
   }
 }
 
 .gallery-cards:has(.gallery-card:focus-visible)
   .gallery-card:not(:focus-visible) {
-  transform: scale(0.97);
-  opacity: 0.6;
-  filter: blur(2px);
+  opacity: 0.72;
 }
 
 .gallery-card:focus-visible {
-  transform: scale(1.05);
-  z-index: 2;
+  border-color: rgba(250, 250, 250, 0.24);
 }
 
 /* Bento responsive span grammar (matching interactive-bento-gallery) */
@@ -322,25 +319,19 @@ body {
   animation: bento-spin 0.8s linear infinite;
 }
 
-/* Lightbox thumbnail dock */
+/* Lightbox contact-sheet thumbnail dock */
 .dock-thumb {
-  transform: rotate(var(--r, 0deg));
-  transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.64, 1),
-    box-shadow 0.2s ease;
+  transition: transform 180ms var(--ease-unslop),
+    opacity 180ms var(--ease-unslop),
+    border-color 180ms var(--ease-unslop);
 }
 
 .dock-thumb:hover {
-  transform: rotate(0deg) scale(1.3) translateY(-10px);
-}
-
-.dock-thumb:not(.dock-thumb-active):hover {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
 }
 
 .dock-thumb.dock-thumb-active {
-  transform: rotate(0deg) scale(1.2) translateY(-8px);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7),
-    0 10px 15px -3px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
 }
 
 /* Social flip cards 3D */
@@ -351,7 +342,7 @@ body {
 .flip-card-inner {
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 0.5s ease-out;
+  transition: transform 420ms var(--ease-unslop);
 }
 
 .flip-card.is-flipped .flip-card-inner,

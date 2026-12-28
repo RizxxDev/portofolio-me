@@ -161,13 +161,12 @@ Palet gelap hangat dengan satu cahaya aksen. Warna lain hanya hadir sebagai mere
 **Character:** Bricolage membawa kehangatan dan sedikit keunikan pada judul, Inter menjaga bacaan tetap netral dan bersih. Perbedaan kontras antar keduanya cukup untuk membedakan suara "karya" dan suara "informasi".
 
 ### Hierarchy
-- **Display** (700, clamp(44px, 8vw, 96px), 0.98, tracking -0.04em): hanya judul hero.
-- **Headline** (700, clamp(34px, 5vw, 56px), 1.05, tracking -0.03em): judul bagian galeri dan halaman kategori (clamp 30 sampai 48px).
-- **Statement** (700, clamp(30px, 4.4vw, 52px), 1.08): kalimat pembuka di bagian Tentang saya. Judul bagian Pengalaman dan Sosial memakai clamp(28px, 4vw, 44px).
-- **Title** (700, clamp(20px, 3vw, 26px), 1.15, tracking -0.02em): nama posisi di timeline dan nama di kartu.
-- **Body** (400, 17px, 1.7): paragraf, dibatasi 60 sampai 62ch.
-- **Label** (500, 13 sampai 15px): subjudul kartu, tag, tombol, dan keterangan. Tidak memakai huruf kapital berjarak lebar.
-- Tanpa eyebrow/kicker di atas judul bagian agar judul utama berdiri tegas.
+- **Display** (500, clamp(36px, 5.2vw, 64px), 1.06, tracking -0.03em): judul hero solid `#fafafa` dengan baris identitas `14px` senyap di atasnya.
+- **Headline** (500, clamp(28px, 3.6vw, 40px), 1.15, tracking -0.02em): judul bagian Tentang saya, Pengalaman, Karya Web, Galeri, Sosial, serta halaman kategori (clamp 28 sampai 44px).
+- **Title** (500, 20px, 1.25): nama posisi di timeline, judul proyek, judul kartu kategori, dan kartu sosial.
+- **Body** (400, 16 sampai 18px, 1.6 sampai 1.7): paragraf bacaan dibatasi 58 sampai 62ch.
+- **Label** (400 sampai 500, 12 sampai 14px): subjudul kartu, tag, tombol, indeks tabular, dan keterangan. Tidak ada teks di bawah `12px` dan tidak memakai huruf kapital berjarak lebar.
+- Tanpa eyebrow/kicker berkapital maupun garis bawah dekoratif pada judul bagian.
 
 ### Named Rules
 **The No Shouting Rule.** Tidak ada label huruf kapital dengan letter-spacing lebar. Hierarki dibangun dari ukuran, bobot, dan warna.
@@ -182,77 +181,67 @@ Breakpoint yang dipakai: 600, 640, 768, 900, 960, 980 piksel.
 
 ## Elevation & Depth
 
-Hibrida yang condong ke datar. Kedalaman di bagian gelap dibangun dari garis tipis dan kaca buram, bukan bayangan. Bayangan hanya muncul pada objek yang "melayang" (pemutar musik, kartu galeri, penampil foto).
-
-### Shadow Vocabulary
-- **Floating glass** (`box-shadow: 0 30px 60px rgba(0,0,0,.35)`): pemutar musik di hero.
-- **Gallery card** (`box-shadow: 0 10px 30px rgba(0,0,0,.18)`): kartu kategori galeri.
-- **Viewer stage** (`box-shadow: 0 30px 80px rgba(0,0,0,.5)`): foto besar di penampil.
-- **Backdrop blur:** nav 14px, penampil foto 18px, dock thumbnail 20px, pemutar musik 24px.
+Datar berundak (*tonal surface steps*). Kedalaman dibangun dari perbedaan tingkat permukaan gelap (`#09090b` -> `#121215` -> `#1a1a1f`), garis tipis `rgba(250, 250, 250, 0.09)`, dan sorotan tepi atas halus (`inset 0 1px 0 rgba(255, 255, 255, 0.08)`), tanpa bayangan tebal atau *blob* radial.
 
 ### Named Rules
-**The Hairline First Rule.** Pisahkan bagian dengan garis 1px Hairline sebelum memikirkan bayangan.
+**The Hairline First Rule.** Pisahkan bagian dengan garis 1px Hairline dan tingkatan permukaan gelap sebelum memikirkan bayangan.
 
 ## Shapes
 
-Bahasa bentuk membulat dan lembut, tanpa sudut tajam: pill (999px) untuk tombol, tag, dan nav; 10 sampai 20px untuk kartu dan item galeri; 36px hanya untuk pemutar musik yang meniru kartu pemutar iOS. Avatar dan lingkaran memakai 50%. Foto dipotong dengan `object-fit: cover`. Pembatas utama di bagian gelap adalah garis 1px Hairline.
+Seluruh spasi mengikuti grid `4px` dengan radius bersarang konsisten (`inner = outer - padding`): `6px` untuk tag dan thumbnail dock, `8px`–`10px` untuk tombol dan kontrol, `12px` untuk kartu kategori/navigasi/bento, `16px` untuk bingkai potret & kartu sosial, dan `24px` untuk sasis pemutar musik matte. Lingkaran hanya untuk indikator dot (`6px`) dan medali avatar sosial.
 
 ## Components
 
-### Buttons
-- **Shape:** pill (999px).
-- **Primary:** latar putih #ffffff, teks Ink, padding 14px 26px. Hover: latar #e4e4e7 dan skala 1.03.
-- **Ghost:** latar Glass, border Hairline, teks Paper. Hover: latar putih 12%.
+### Buttons & Controls
+- **Primary (`solid`):** radius `10px`, tinggi `44px`, latar `#fafafa`, teks Ink `#09090b`. Hover `#e4e4e7`, tekan `scale(0.98)`.
+- **Ghost (`ghost`):** radius `10px`, tinggi `44px`, latar `#1a1a1f`, border `rgba(250,250,250,0.09)`, sorotan atas halus `inset 0 1px 0 rgba(255,255,255,0.10)`.
 
-### Tag
-Latar putih 8%, teks #e4e4e7, pill, padding 3px 12px, ukuran 13px. Dipakai untuk daftar keahlian di timeline.
+### Icons & Tags
+- **Ikon (`lucide-react`):** satu set ikon garis dengan ukuran `16px`–`20px`, `strokeWidth={1.5}`, memakai warna teks sekunder/redup (`#9898a2` / `#c4c4cc`).
+- **Tag:** radius `6px`, latar `#16161a`, border `rgba(250,250,250,0.08)`, teks `#c4c4cc`, ukuran `12px`.
 
 ### Category Card (galeri)
-Tinggi 320px, radius 16px, gambar atau ilustrasi penuh dengan gradasi hitam dari bawah untuk keterbacaan, subjudul dan judul di kiri bawah. Saat kursor di atas satu kartu: kartu itu membesar (1.05) dan tajam; kartu lain mengecil (.97), memudar (opacity .6), dan buram 2px. Efek redup dimatikan di layar sentuh. Bisa difokus keyboard dengan cincin Safelight Amber.
+Tinggi `320px`, radius `12px`, border Hairline `rgba(250,250,250,0.09)`, gambar penuh dengan gradasi gelap terbaca dari bawah. Saat hover/fokus: kartu tersorot memperjelas border sementara kartu lain meredup lembut ke `opacity: 0.72` (tanpa pembesaran skala atau blur).
 
 ### Bento Item (halaman kategori)
-Mengikuti komponen referensi interactive-bento-gallery. Container 896px, jarak 12px, tinggi baris dasar 60px; 1 kolom di layar kecil, 3 kolom mulai 640px, 4 kolom mulai 768px. Item berradius 12px dengan pola tinggi (1 kolom, 3 baris) dan lebar (2 kolom, 2 baris) bergantian. Hover: membesar 1.02 dan overlay judul memudar masuk. Bisa ditekan lalu diseret (mouse langsung, layar sentuh tahan 350 ms): bila jarak seret melebihi 50px foto berpindah satu posisi sesuai arah, bila tidak foto kembali ke tempatnya dengan pegas. Tidak ada penanda tujuan saat menyeret. Detail di bagian Motion.
+Container `896px`, jarak `12px`, tinggi baris dasar `60px`; 1 kolom di layar kecil, 3 kolom mulai `640px`, 4 kolom mulai `768px`. Item berradius `12px` dengan overlay teks minimal `12px`. Bisa ditekan lalu diseret untuk menukar urutan, atau digeser lewat keyboard (`Shift + Panah`).
 
 ### Navigation
-Pill kaca melayang di atas tengah layar: latar rgba(9,9,11,.82) agar kontras tautan tetap ≥4,5:1 saat melayang di atas galeri terang, blur 14px, border Hairline. Empat tautan (`Beranda`, `Tentang`, `Karya`, `Galeri`) ukuran 12–13px warna #f4f4f5 dengan scroll-spy aktif (`bg-white/14` + titik 4px Safelight Amber); hover memberi latar putih 10%.
+Bilah melayang di atas tengah layar: radius `12px`, padding `4px`, latar `rgba(18,18,21,0.88)`, blur `12px`, border Hairline. Empat tautan (`Beranda`, `Tentang`, `Karya`, `Galeri`) ukuran `13px`, tinggi `32px`, radius dalam `8px` (`12 - 4`), dengan scroll-spy aktif + titik `6px` Safelight Amber.
 
 ### Signature: Music Player (hero)
-Kartu abu-abu kaca bergaya iOS, radius 36px, lebar maksimum 360px: sampul kotak (radius 22px), label perangkat + indeks playlist + status pratinjau visual saat `src` kosong, judul dan artis, ikon AirPlay atau tautan eksternal opsional, slider lagu dengan thumb kecil, tiga kontrol (lagu sebelumnya, putar atau jeda, lagu berikutnya), slider volume dengan thumb besar 26px. Mulai dalam keadaan jeda saat `src` kosong dan berputar otomatis saat berkas audio diisi.
+Sasis kamar gelap matte radius `24px`, padding `16px`, latar `#141418`, border Hairline: sampul album kotak (`rounded-[8px]` = `24 - 16`), metadata tabular `12px`, judul `18px`, kontrol ikon `lucide-react` (`strokeWidth={1.5}`), slider progres (`4px` + thumb `10px`), serta slider volume (thumb `16px`).
 
 ### Signature: Experience Timeline
-Garis vertikal 2px Hairline dengan isian Safelight Amber yang tumbuh mengikuti gulir. Nomor di atas garis (latar Ink menutup garis di belakangnya) berubah dari Graphite ke Safelight Amber saat garis mencapainya. Tiap entri: logo (huruf pertama bila belum ada gambar), perusahaan, posisi, periode, tag, pencapaian, deskripsi.
+Garis vertikal `2px` Hairline dengan isian Safelight Amber yang dianimasikan lewat `transform: scaleY()` mengikuti gulir. Indeks angka tabular berubah dari `#85858f` ke Safelight Amber saat garis mencapainya. Ikon metadata (`Calendar`, `Layers`, `Flag`) memakai warna redup `#9898a2`.
 
 ### Signature: Work Showcase (`#karya`)
-Daftar editorial baris berpemisah garis 1px Hairline (lebar 960px) di antara Pengalaman dan Galeri Foto: nomor indeks tabular, judul proyek, tahun, ringkasan singkat, tag teknologi, dan tautan Demo/Kode atau label status halus.
+Daftar editorial baris berpemisah garis 1px Hairline (lebar 960px): nomor indeks tabular, judul `20px`, tahun, ringkasan `15px`, tag `6px`, dan tombol Demo/Kode `8px`.
 
 ### Signature: Flip Card (sosial)
-250 kali 330px, radius 20px, dua sisi gradasi Ink Raised ke Ink Deep. Depan: avatar 96px, nama, `@username`. Belakang: bio, tiga angka, tombol putih ke akun. Berputar 0.5 detik (ease-out) saat hover, ketuk di layar sentuh, atau tekan Enter/Spasi di keyboard.
+`256 × 320px`, radius `16px`, permukaan gelap berundak `#17171b -> #111114` dengan border Hairline, medali avatar matte `#1e1e24`, angka tabular `20px`, dan tombol aksi `rounded-[8px]`. Berputar `420ms` (`cubic-bezier(0.22, 1, 0.36, 1)`) saat hover, ketuk, atau Enter/Spasi.
 
 ### Signature: Photo Viewer
-Mengikuti komponen referensi: panel kaca buram gelap konsisten (`--viewer-bg: rgba(9, 9, 11, 0.84)`) di bagian atas layar (penuh di ponsel, 90vh mulai 640px, 620px mulai 768px) berisi foto 16:9 berradius 8px dengan judul, keterangan, dan slot metadata kamera opsional di bawahnya, penghitung `1 / N` di kiri atas, panah kiri/kanan 44px, tombol tutup bulat 44px di kanan atas, swipe sentuh mobile, dan dock thumbnail miring berwarna kaca biru langit yang bisa digeser. Klik foto besar atau backdrop untuk menutup; fokus terjebak di dalam dialog dan kembali ke tile saat ditutup.
+Panel gelap konsisten (`--viewer-bg: rgba(9, 9, 11, 0.9)`) dengan tombol kontrol persegi tumpul `40×40px` (`rounded-[8px]`, ikon `lucide-react`), penghitung `1 / N`, foto `16:9` berborder Hairline, caption minimal `12px`, swipe sentuh mobile, dan **Contact-Sheet Thumbnail Dock** lurus di bawah layar (`rounded-[12px]`, latar `rgba(18,18,21,0.92)`, thumbnail `rounded-[6px]`, item aktif ditandai border & ring Safelight Amber `#ffcd75`).
 
 ## Motion
 
-Satu momen gerak per bagian. Yang dianimasikan hanya transform dan opacity (ditambah filter pada hover kartu kategori). Gerak keluar cepat lalu berhenti halus; pantulan hanya dipakai sangat sedikit pada galeri (pegas komponen referensi). Dengan `prefers-reduced-motion`, semua transisi dan animasi nol, parallax mati, dan garis timeline langsung terisi penuh.
+Satu kurva easing di seluruh situs: `cubic-bezier(0.22, 1, 0.36, 1)`. Hero tampil tenang tanpa parallax maupun *ambient blob*; kartu galeri dan tombol tidak memakai `hover:scale` maupun `transition-all`. Dengan `prefers-reduced-motion`, semua transisi dan animasi nol serta garis timeline terisi penuh (`scaleY(1)`).
 
-- **Loading:** angka 0 ke 100 selama 0,25 detik (ease-out kubik), lalu tirai naik 0,23 detik (`cubic-bezier(.76,0,.24,1)`), hanya tampil sekali per sesi (`sessionStorage`) agar LCP tetap cepat dan navigasi balik dari galeri instan.
-- **Hero:** elemen naik 22px sambil muncul, 0,8 detik ease-out, jeda 110ms antar elemen. Parallax: teks 0,14 (juga memudar), cahaya 0,35 dan 0,18, cincin 0,28, pemutar musik -0,22.
-- **Tentang saya:** foto terbuka dari atas ke bawah lewat `clip-path`, 1,1 detik (`cubic-bezier(.16,1,.3,1)`).
-- **Timeline:** isian garis mengikuti gulir; nomor berganti warna dalam 0,4 detik.
-- **Kartu kategori:** transform, opacity, dan filter 0,5 detik ease. Kartu yang disorot membesar (1.05) dan tajam; kartu lain mengecil (.97), memudar (opacity .6), dan buram 2px. Hanya di perangkat dengan hover; fokus keyboard memberi efek sama.
-- **Halaman kategori:** panel masuk 0,45 detik (`cubic-bezier(.16,1,.3,1)`, naik 24px). Judul dan deskripsi naik 20px sambil muncul (0,5 detik, deskripsi tertunda 0,1 detik). Foto bento masuk bergiliran dengan pegas (kekakuan 350, redaman 25): dari bawah 50px, skala .9, transparan; jeda 150ms per foto, maksimal 10 foto. Overlay judul memudar masuk 0,2 detik.
-- **Seret untuk menukar urutan:** mouse, tekan lalu geser langsung (ambang 4px). Layar sentuh, tahan 350 ms (ada getar singkat bila didukung), lalu seret; menggeser sebelum itu dianggap gulir biasa. Foto mengikuti kursor penuh tanpa bayangan atau penanda tujuan. Dilepas dengan jarak (x + y) lebih dari 50px: foto pindah satu posisi sesuai arah dan foto lain meluncur ke tempat baru 380ms. Jarak lebih kecil: foto kembali dengan pegas (kekakuan 500, redaman 30). Urutan belum disimpan setelah halaman dimuat ulang.
-- **Penampil foto:** panel membesar dari skala .98 dengan pegas (400, 30); foto besar masuk dengan pegas (500, 30, massa .5) dari bawah 20px dan skala .97. Thumbnail dock miring ±15°; yang aktif naik 8px, membesar 1.2, dan bercahaya; saat hover membesar 1.3 dan naik 10px dengan sedikit pantulan.
-- **Video:** diputar hanya saat terlihat dan dijeda saat keluar layar; cincin putar kecil tampil selama buffering.
-- **Flip card:** putar 0,5 detik ease-out.
+- **Loading:** angka 0 ke 100 selama `0,25` detik (ease-out kubik), lalu tirai naik `240ms` (`cubic-bezier(0.22,1,0.36,1)`), tampil sekali per sesi (`sessionStorage`).
+- **Hero:** blok teks dan pemutar musik masuk singkat (`translateY(10px) -> 0`, `400ms`, jeda `50ms` per blok), tanpa parallax.
+- **Tentang saya:** potret terbuka dari atas ke bawah lewat `clip-path` dalam `500ms`.
+- **Timeline:** isian garis Safelight Amber memakai `transform: scaleY()` berbasis rasio gulir.
+- **Galeri, Bento & Penampil Foto:** transisi terarah `180ms–360ms` tanpa pegas memantul; drag-and-drop bento tetap mempertahankan logika tukar posisi responsif.
+- **Flip card:** putar `420ms` (`cubic-bezier(0.22, 1, 0.36, 1)`).
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** pakai Safelight Amber (#ffcd75) hanya untuk satu atau dua sentuhan per layar.
+- **Do** pakai Safelight Amber (#ffcd75) hanya untuk satu atau dua sentuhan per layar (garis & indeks timeline, dot nav aktif, tautan kontak, border thumbnail dock aktif, focus ring).
 - **Do** pisahkan bagian dengan garis 1px Hairline, bukan bayangan atau kotak tebal.
 - **Do** jaga seluruh situs—termasuk galeri, halaman kategori, dan penampil foto—tetap gelap konsisten (`#09090b`) di semua perangkat.
-- **Do** jaga satu momen gerak per bagian: tirai loading, parallax hero, foto "terbuka" di Tentang saya, garis timeline, kartu kategori, putaran flip.
+- **Do** jaga spasi tetap di grid `4px`, radius bersarang konsisten, bobot judul `400–600`, serta ikon `lucide-react` `strokeWidth={1.5}`.
 - **Do** hormati `prefers-reduced-motion`: parallax dimatikan, garis timeline terisi penuh, transisi nol.
 - **Do** beri cincin fokus Safelight Amber (2px, offset 3px) di setiap elemen interaktif.
 

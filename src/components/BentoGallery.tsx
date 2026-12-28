@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { GalleryCategory } from "@/types/portfolio";
 import { GALLERY_CATEGORIES } from "@/data/gallery";
@@ -81,32 +82,27 @@ export function BentoGallery({ category }: BentoGalleryProps) {
       <motion.main
         id="konten-utama"
         tabIndex={-1}
-        initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={
           prefersReduced
             ? { duration: 0 }
-            : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+            : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
         }
         aria-hidden={selectedIndex !== null}
         inert={selectedIndex !== null}
         className="mx-auto max-w-[896px] px-4 py-8 outline-none"
       >
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/#galeri"
-            className="inline-flex items-center gap-2 rounded-full border py-[10px] pr-[18px] pl-[14px] text-[14px] font-medium text-inherit no-underline transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--g-fg)_8%,transparent)]"
-            style={{
-              borderColor: "color-mix(in srgb, var(--g-fg) 20%, transparent)",
-            }}
+            className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-white/[0.12] bg-[#141418] px-4 text-[14px] font-medium text-[#fafafa] no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.22] hover:bg-[#1a1a1f] active:scale-[0.98]"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M19 12H5M11 18l-6-6 6-6" />
-            </svg>
+            <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
             Kembali ke galeri
           </Link>
 
-          <nav aria-label="Kategori galeri" className="flex flex-wrap gap-1.5">
+          <nav aria-label="Kategori galeri" className="flex flex-wrap gap-2">
             {GALLERY_CATEGORIES.map((cat) => {
               const isCurrent = cat.id === category.id;
               return (
@@ -115,20 +111,11 @@ export function BentoGallery({ category }: BentoGalleryProps) {
                   href={`/galeri/${cat.id}`}
                   aria-current={isCurrent ? "page" : undefined}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-[13px] font-medium no-underline transition-colors",
+                    "inline-flex h-9 items-center rounded-[8px] border px-3 text-[13px] font-medium no-underline transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                     isCurrent
-                      ? "border-transparent"
-                      : "hover:bg-[color-mix(in_srgb,var(--g-fg)_8%,transparent)]"
+                      ? "border-transparent bg-[#fafafa] text-[#09090b]"
+                      : "border-white/[0.10] bg-transparent text-[#9898a2] hover:border-white/[0.20] hover:bg-[#1a1a1f] hover:text-[#fafafa]"
                   )}
-                  style={
-                    isCurrent
-                      ? { backgroundColor: "var(--g-fg)", color: "var(--g-bg)" }
-                      : {
-                          borderColor:
-                            "color-mix(in srgb, var(--g-fg) 16%, transparent)",
-                          color: "var(--g-muted)",
-                        }
-                  }
                 >
                   {cat.title}
                 </Link>
@@ -139,27 +126,25 @@ export function BentoGallery({ category }: BentoGalleryProps) {
 
         <header className="mb-8 text-center">
           <motion.h1
-            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={
-              prefersReduced ? { duration: 0 } : { duration: 0.5, ease: "easeOut" }
+              prefersReduced
+                ? { duration: 0 }
+                : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
             }
-            className="m-0 bg-clip-text font-display text-[clamp(30px,4.5vw,48px)] font-bold leading-[1.12] tracking-[-0.03em] text-transparent"
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg, var(--ct1), var(--ct2), var(--ct1))",
-            }}
+            className="m-0 font-display text-[clamp(28px,4vw,44px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--g-fg)]"
           >
             {category.title}
           </motion.h1>
 
           <motion.p
-            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={
               prefersReduced
                 ? { duration: 0 }
-                : { duration: 0.5, delay: 0.1, ease: "easeOut" }
+                : { duration: 0.36, delay: 0.05, ease: [0.22, 1, 0.36, 1] }
             }
             className="m-0 mt-2 text-[14px] sm:text-[16px]"
             style={{ color: "var(--cd)" }}
@@ -177,11 +162,7 @@ export function BentoGallery({ category }: BentoGalleryProps) {
                     resetOrder();
                     setAnnouncement("Urutan foto dikembalikan ke susunan awal.");
                   }}
-                  className="cursor-pointer rounded-full border bg-transparent px-3 py-1 text-[12px] font-medium text-[var(--g-fg)] transition-colors hover:bg-[color-mix(in_srgb,var(--g-fg)_8%,transparent)]"
-                  style={{
-                    borderColor:
-                      "color-mix(in srgb, var(--g-fg) 22%, transparent)",
-                  }}
+                  className="inline-flex h-8 cursor-pointer items-center rounded-[8px] border border-white/[0.12] bg-transparent px-3 text-[12px] font-medium text-[var(--g-fg)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.22] hover:bg-[#1a1a1f] active:scale-[0.98]"
                 >
                   Reset urutan
                 </button>

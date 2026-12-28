@@ -49,15 +49,10 @@
       "label": { "displayName": "Label", "purpose": "Navigation links, pill buttons, tags, and metadata." }
     },
     "shadows": [
-      { "name": "floating-glass", "value": "0 30px 60px rgba(0,0,0,0.35)", "purpose": "Hero iOS-style frosted glass music player." },
-      { "name": "gallery-card", "value": "0 10px 30px rgba(0,0,0,0.18)", "purpose": "Category cards in the adaptive gallery grid." },
-      { "name": "viewer-stage", "value": "0 30px 80px rgba(0,0,0,0.5)", "purpose": "Enlarged 16:9 photo stage inside PhotoViewer." }
+      { "name": "raised-top-highlight", "value": "inset 0 1px 0 rgba(255,255,255,0.08)", "purpose": "Tonal surface elevation without heavy drop shadows." }
     ],
     "motion": [
-      { "name": "curtain-lift", "value": "cubic-bezier(0.76, 0, 0.24, 1)", "purpose": "Session-first loader curtain exit." },
-      { "name": "shutter-reveal", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "About portrait clip-path reveal and category panel entry." },
-      { "name": "bento-spring", "value": "spring(stiffness: 380, damping: 26)", "purpose": "Staggered Bento tile entrance." },
-      { "name": "viewer-spring", "value": "spring(stiffness: 500, damping: 30, mass: 0.5)", "purpose": "PhotoViewer stage swap." }
+      { "name": "ease-unslop", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Single ease-out curve for entrances, shutter reveal, flip card, and viewer transitions." }
     ],
     "breakpoints": [
       { "name": "cards-2col", "value": "600px" },
@@ -73,48 +68,48 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "High-contrast solid white pill CTA on Ink ground.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#karya\">Lihat karya <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: #ffffff; color: #09090b; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform 0.2s, background 0.2s; } .ds-btn-primary:hover { background: #e4e4e7; transform: scale(1.03); } .ds-btn-primary:focus-visible { outline: 2px solid #ffcd75; outline-offset: 3px; }"
+      "description": "High-contrast solid #fafafa button on Ink ground with 10px control radius.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#karya\">Lihat karya</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; background: #fafafa; color: #09090b; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: #e4e4e7; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #ffcd75; outline-offset: 3px; }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Translucent glass secondary pill button with hairline border.",
+      "description": "Raised dark surface secondary button with hairline border and inset top highlight.",
       "html": "<a class=\"ds-btn-ghost\" href=\"#tentang\">Kenali saya</a>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fafafa; font-size: 15px; font-weight: 500; text-decoration: none; transition: background 0.2s; } .ds-btn-ghost:hover { background: rgba(255,255,255,0.12); } .ds-btn-ghost:focus-visible { outline: 2px solid #ffcd75; outline-offset: 3px; }"
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(250,250,250,0.09); background: #1a1a1f; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); color: #fafafa; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), border-color 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { background: #232329; border-color: rgba(250,250,250,0.18); }"
     },
     {
-      "name": "Floating Glass Navigation",
+      "name": "Floating Darkroom Navigation",
       "kind": "nav",
-      "description": "Centered floating frosted-glass pill bar with four scroll-spy anchor links.",
+      "description": "Centered floating bar with nested 12px/8px radii and four scroll-spy anchor links.",
       "html": "<nav class=\"ds-nav\"><a href=\"#beranda\">Beranda</a><a href=\"#tentang\">Tentang</a><a href=\"#karya\">Karya</a><a href=\"#galeri\">Galeri</a></nav>",
-      "css": ".ds-nav { display: inline-flex; gap: 4px; padding: 5px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; background: rgba(9,9,11,0.82); backdrop-filter: blur(14px); } .ds-nav a { padding: 7px 14px; border-radius: 999px; font-size: 13px; color: #f4f4f5; text-decoration: none; transition: background 0.2s, color 0.2s; } .ds-nav a:hover { background: rgba(255,255,255,0.1); color: #ffffff; } .ds-nav a:focus-visible { outline: 2px solid #ffcd75; outline-offset: 3px; }"
+      "css": ".ds-nav { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(250,250,250,0.09); border-radius: 12px; background: rgba(18,18,21,0.88); backdrop-filter: blur(12px); } .ds-nav a { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: #c4c4cc; text-decoration: none; }"
     },
     {
       "name": "Skill Tag",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Compact pill badge used inside the experience timeline.",
+      "description": "Compact 6px-radius badge used inside the experience timeline and work showcase.",
       "html": "<span class=\"ds-tag\">React</span>",
-      "css": ".ds-tag { display: inline-block; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e4e4e7; font-size: 13px; font-weight: 500; }"
+      "css": ".ds-tag { display: inline-block; padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(250,250,250,0.08); background: #16161a; color: #c4c4cc; font-size: 12px; font-weight: 500; }"
     },
     {
       "name": "Gallery Category Card",
       "kind": "card",
       "refersTo": "category-card",
-      "description": "320px full-bleed photographic card with bottom dark gradient scrim.",
+      "description": "320px full-bleed photographic card with 12px radius, hairline border, and bottom dark gradient scrim.",
       "html": "<div class=\"ds-cat-card\"><div class=\"ds-cat-cap\"><p>7 foto</p><h3>Arsitektur</h3></div></div>",
-      "css": ".ds-cat-card { position: relative; width: 280px; height: 320px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #3f3f46, #0a0a0b); box-shadow: 0 10px 30px rgba(0,0,0,0.18); color: #ffffff; transition: transform 0.5s ease; } .ds-cat-card::after { content: \"\"; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.4) 40%, transparent); } .ds-cat-card:hover { transform: scale(1.05); } .ds-cat-cap { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 24px; } .ds-cat-cap p { margin: 0; font-size: 14px; opacity: 0.8; } .ds-cat-cap h3 { margin: 4px 0 0; font-size: 22px; font-weight: 700; }"
+      "css": ".ds-cat-card { position: relative; width: 280px; height: 320px; border-radius: 12px; border: 1px solid rgba(250,250,250,0.09); overflow: hidden; background: linear-gradient(180deg, #27272c, #121215); color: #fafafa; transition: opacity 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms cubic-bezier(0.22,1,0.36,1); } .ds-cat-card:hover { border-color: rgba(250,250,250,0.24); }"
     },
     {
       "name": "Social Flip Card",
       "kind": "custom",
       "refersTo": "flip-card",
-      "description": "250x330px 3D flip card on Ink Raised to Ink Deep gradient.",
+      "description": "256x320px 3D flip card on tonal surface gradient #17171b to #111114.",
       "html": "<div class=\"ds-flip\"><div class=\"ds-flip-av\"></div><h3>Nama Kamu</h3><p>@usernamekamu</p></div>",
-      "css": ".ds-flip { width: 250px; height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 22px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(135deg, #1c1c21, #0f0f12); color: #fafafa; } .ds-flip-av { width: 96px; height: 96px; border-radius: 50%; margin-bottom: 20px; background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); box-shadow: 0 0 0 3px rgba(255,255,255,0.12); } .ds-flip h3 { margin: 0; font-size: 22px; font-weight: 700; } .ds-flip p { margin: 4px 0 0; font-size: 15px; color: #a1a1aa; }"
+      "css": ".ds-flip { width: 256px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; border-radius: 16px; border: 1px solid rgba(250,250,250,0.09); background: linear-gradient(180deg, #17171b, #111114); color: #fafafa; } .ds-flip-av { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 20px; border: 1px solid rgba(250,250,250,0.12); background: #1e1e24; } .ds-flip h3 { margin: 0; font-size: 20px; font-weight: 500; } .ds-flip p { margin: 4px 0 0; font-size: 14px; color: #9898a2; }"
     }
   ],
   "narrative": {

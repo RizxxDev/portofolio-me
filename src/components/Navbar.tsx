@@ -84,8 +84,8 @@ export function Navbar() {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="fixed left-1/2 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 gap-0.5 rounded-full border border-white/10 bg-[rgba(9,9,11,0.82)] p-[5px] backdrop-blur-[14px] sm:gap-1"
-      style={{ top: "max(14px, env(safe-area-inset-top, 0px))" }}
+      className="fixed left-1/2 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 gap-1 rounded-[12px] border border-white/[0.09] bg-[rgba(18,18,21,0.88)] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
+      style={{ top: "max(16px, env(safe-area-inset-top, 0px))" }}
     >
       {NAV_ITEMS.map((item) => {
         const isActive = activeId === item.id;
@@ -95,16 +95,16 @@ export function Navbar() {
             href={item.href}
             aria-current={isActive ? "location" : undefined}
             className={cn(
-              "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-[11px] py-[7px] text-[12px] no-underline transition-colors duration-200 sm:px-[14px] sm:text-[13px]",
+              "inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-[8px] px-3 text-[13px] font-medium no-underline transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4",
               isActive
-                ? "bg-white/[0.14] text-white"
-                : "text-[#f4f4f5] hover:bg-white/10 hover:text-white"
+                ? "bg-white/[0.10] text-[#fafafa] shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]"
+                : "text-[#c4c4cc] hover:bg-white/[0.06] hover:text-[#fafafa]"
             )}
           >
             {isActive && (
               <span
                 aria-hidden="true"
-                className="h-1 w-1 rounded-full bg-[#ffcd75]"
+                className="h-1.5 w-1.5 rounded-full bg-[#ffcd75]"
               />
             )}
             {item.label}

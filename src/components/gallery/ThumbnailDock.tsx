@@ -90,9 +90,9 @@ export function ThumbnailDock({
         style={{
           transform: `translate(${dockOffset.x}px, ${dockOffset.y}px)`,
         }}
-        className="pointer-events-auto max-w-[94vw] cursor-grab touch-none rounded-[12px] border border-[rgba(96,165,250,0.3)] bg-[rgba(56,189,248,0.2)] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] backdrop-blur-[24px] active:cursor-grabbing"
+        className="pointer-events-auto max-w-[94vw] cursor-grab touch-none rounded-[12px] border border-white/[0.10] bg-[rgba(18,18,21,0.92)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md active:cursor-grabbing"
       >
-        <div className="flex items-center px-3 py-2">
+        <div className="flex items-center gap-2">
           {items.map((item, idx) => {
             const isSelected = idx === selectedIndex;
             const isDarkThumb =
@@ -109,32 +109,20 @@ export function ThumbnailDock({
                 aria-label={`Pilih ${item.title} (${idx + 1} dari ${items.length})`}
                 aria-current={isSelected ? "true" : undefined}
                 className={cn(
-                  "dock-thumb relative -ml-2 h-8 w-8 shrink-0 cursor-pointer overflow-hidden rounded-[8px] border-0 p-0 first:ml-0 sm:h-9 sm:w-9 md:h-10 md:w-10",
-                  isSelected && "dock-thumb-active"
+                  "dock-thumb relative h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-[6px] border p-0 sm:h-10 sm:w-10",
+                  isSelected
+                    ? "dock-thumb-active border-[#ffcd75] ring-1 ring-[#ffcd75] opacity-100"
+                    : "border-white/[0.10] opacity-75 hover:border-white/[0.24] hover:opacity-100"
                 )}
-                style={
-                  {
-                    "--r": `${idx % 2 ? 15 : -15}deg`,
-                    zIndex: isSelected ? 30 : items.length - idx,
-                    background: isDarkThumb
-                      ? "linear-gradient(135deg, #3f3f46, #0a0a0b)"
-                      : "linear-gradient(135deg, var(--tile-a), var(--tile-b))",
-                  } as React.CSSProperties
-                }
+                style={{
+                  background: isDarkThumb
+                    ? "linear-gradient(180deg, #27272c, #121215)"
+                    : "linear-gradient(180deg, var(--tile-a), var(--tile-b))",
+                }}
               >
-                {isSelected && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-2 bg-white/20 blur-[24px]"
-                  />
-                )}
                 <div className="relative h-full w-full">
                   <DockThumbMedia item={item} />
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.05] to-white/20"
-                />
               </button>
             );
           })}

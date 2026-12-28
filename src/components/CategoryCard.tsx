@@ -22,11 +22,11 @@ export function CategoryCard({ category }: CategoryCardProps) {
     <Link
       href={`/galeri/${category.id}`}
       aria-label={`${category.title}, ${countLabel}`}
-      className="gallery-card relative block h-[320px] overflow-hidden rounded-[16px] text-white no-underline shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+      className="gallery-card relative block h-[320px] overflow-hidden rounded-[12px] border border-white/[0.09] text-white no-underline"
       style={{
         background: isDark
-          ? "linear-gradient(135deg, #3f3f46, #0a0a0b)"
-          : "linear-gradient(135deg, var(--tile-a), var(--tile-b))",
+          ? "linear-gradient(180deg, #27272c, #121215)"
+          : "linear-gradient(180deg, var(--tile-a), var(--tile-b))",
       }}
     >
       {category.coverImg && !imgError ? (
@@ -50,13 +50,13 @@ export function CategoryCard({ category }: CategoryCardProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.4) 40%, transparent)",
+            "linear-gradient(to top, rgba(9,9,11,0.82), rgba(9,9,11,0.35) 45%, transparent)",
         }}
       />
 
-      <div className="absolute bottom-0 left-0 z-[1] p-6 text-white">
-        <p className="m-0 text-[14px] opacity-80">{countLabel}</p>
-        <h3 className="m-0 mt-1 font-display text-[22px] font-bold leading-[1.2]">
+      <div className="relative z-[1] flex h-full flex-col justify-end p-5 text-[#fafafa]">
+        <p className="m-0 text-[13px] text-white/80 tabular-nums">{countLabel}</p>
+        <h3 className="m-0 mt-1 font-display text-[20px] font-medium leading-[1.25]">
           {category.title}
         </h3>
       </div>

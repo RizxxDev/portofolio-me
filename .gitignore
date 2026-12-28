@@ -45,3 +45,6 @@ next-env.d.ts
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/questions/
+
+# design-taste-frontend local visual check artifacts
+.taste-skill/

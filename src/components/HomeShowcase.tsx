@@ -1,36 +1,27 @@
-"use client";
-
-import { useCallback, useState } from "react";
-import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { ExperienceTimeline } from "@/components/ExperienceTimeline";
-import { WorkShowcase } from "@/components/WorkShowcase";
-import { GallerySection } from "@/components/GallerySection";
-import { SocialFlipCards } from "@/components/SocialFlipCards";
+import { OpeningSentence } from "@/components/OpeningSentence";
+import { FeaturedWork } from "@/components/FeaturedWork";
+import { WorkArchive } from "@/components/WorkArchive";
+import { ContactSheetGallery } from "@/components/ContactSheetGallery";
+import { GardenNotes } from "@/components/GardenNotes";
+import { ListeningRoom } from "@/components/ListeningRoom";
+import { ExperienceLedger } from "@/components/ExperienceLedger";
+import { AboutColophon } from "@/components/AboutColophon";
 import { Footer } from "@/components/Footer";
-import { useLoaderSession } from "@/components/MotionProvider";
 
 export function HomeShowcase() {
-  const { hasPlayed } = useLoaderSession();
-  const [heroReady, setHeroReady] = useState(hasPlayed);
-
-  const handleReady = useCallback(() => {
-    setHeroReady(true);
-  }, []);
-
   return (
     <>
-      <Loader onReady={handleReady} />
       <Navbar />
       <main id="konten-utama" tabIndex={-1} className="outline-none">
-        <Hero ready={heroReady} />
-        <About />
-        <ExperienceTimeline />
-        <WorkShowcase />
-        <GallerySection />
-        <SocialFlipCards />
+        <OpeningSentence />
+        <FeaturedWork />
+        <WorkArchive />
+        <ContactSheetGallery />
+        <GardenNotes />
+        <ListeningRoom />
+        <ExperienceLedger />
+        <AboutColophon />
       </main>
       <Footer />
     </>

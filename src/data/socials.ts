@@ -1,47 +1,29 @@
-import type { SocialAccount } from "@/types/portfolio";
-
-export const SOCIAL_HEADER = {
-  heading: "Ikuti perjalanan saya",
-  description:
-    "Cerita di balik karya, foto harian, dan catatan santai di media sosial",
-  hint: "Arahkan kursor atau ketuk kartu untuk membalik",
-} as const;
+import type { SocialLink } from "@/types/portfolio";
 
 /**
- * Daftar akun sosial (flip card).
- * Ganti username, URL, bio, dan angka contoh di bawah dengan data nyata Anda.
+ * Tautan media sosial & arsip luar (draf sampel).
+ * Ganti handle dan URL dengan akun asli Anda.
  */
-export const SOCIAL_ACCOUNTS: SocialAccount[] = [
+export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: "instagram",
     label: "Instagram",
-    name: "Nama Kamu",
-    user: "usernamekamu",
-    img: "",
+    handle: "@usernamekamu",
     url: "https://instagram.com/usernamekamu",
-    bio: "[Bio singkat akun Instagram kamu.]",
-    postLabel: "Postingan",
-    // Angka contoh — ganti dengan statistik akun Anda
-    stats: {
-      following: 200,
-      followers: 2900,
-      posts: 120,
-    },
+    note: "Seri foto harian dan potongan cahaya",
   },
   {
     id: "tiktok",
     label: "TikTok",
-    name: "Nama Kamu",
-    user: "usernamekamu",
-    img: "",
+    handle: "@usernamekamu",
     url: "https://tiktok.com/@usernamekamu",
-    bio: "[Bio singkat akun TikTok kamu.]",
-    postLabel: "Video",
-    // Angka contoh — ganti dengan statistik akun Anda
-    stats: {
-      following: 150,
-      followers: 8400,
-      posts: 64,
-    },
+    note: "Catatan singkat di balik layar dan jalanan",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "@usernamekamu",
+    url: "https://github.com/usernamekamu",
+    note: "Eksperimen kode dan arsip komponen",
   },
 ];

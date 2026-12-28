@@ -188,8 +188,8 @@ export function BentoTile({
       )}
       style={{
         background: isDarkTile
-          ? "linear-gradient(135deg, #3f3f46, #0a0a0b)"
-          : "linear-gradient(135deg, var(--tile-a), var(--tile-b))",
+          ? "linear-gradient(180deg, #292825, #161614)"
+          : "linear-gradient(180deg, var(--tile-a), var(--tile-b))",
         WebkitTouchCallout: "none",
       }}
     >
@@ -199,22 +199,21 @@ export function BentoTile({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] rounded-[12px]"
         style={{
-          boxShadow:
-            "inset 0 0 0 1px color-mix(in srgb, var(--g-fg) 10%, transparent)",
+          boxShadow: "inset 0 0 0 1px rgba(239, 236, 230, 0.11)",
         }}
       />
 
       <div
-        className="bento-overlay absolute inset-0 flex flex-col justify-end p-2 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-3 md:p-4"
+        className="bento-overlay absolute inset-0 flex flex-col justify-end p-3 text-[#efece6] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-4"
         style={{
           background:
-            "linear-gradient(to top, rgba(9, 9, 11, 0.82), rgba(9, 9, 11, 0.4), transparent)",
+            "linear-gradient(to top, rgba(17, 17, 16, 0.86), rgba(17, 17, 16, 0.42), transparent)",
         }}
       >
-        <h3 className="m-0 line-clamp-1 font-display text-[13px] font-medium leading-[1.3] sm:text-[14px] md:text-[16px]">
+        <h3 className="m-0 line-clamp-1 text-[13px] font-medium leading-[1.3] sm:text-[14px] md:text-[16px]">
           {item.title}
         </h3>
-        <p className="m-0 mt-1 line-clamp-2 text-[12px] text-white/75 sm:text-[13px] md:text-[14px]">
+        <p className="m-0 mt-1 line-clamp-2 text-[12px] text-[#efece6]/80 sm:text-[13px] md:text-[14px]">
           {item.desc}
         </p>
       </div>

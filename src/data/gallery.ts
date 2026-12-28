@@ -1,9 +1,9 @@
 import type { GalleryCategory } from "@/types/portfolio";
 
 export const GALLERY_HEADER = {
-  heading: "Galeri foto",
+  heading: "Lembar kontak fotografi",
   description:
-    "Kumpulan seri foto arsitektur, alam, jalanan, dan detail",
+    "Empat seri foto yang dapat disusun ulang dan dibuka penuh",
 } as const;
 
 /**

@@ -96,7 +96,7 @@ export function BentoGallery({ category }: BentoGalleryProps) {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/#galeri"
-            className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-white/[0.12] bg-[#141418] px-4 text-[14px] font-medium text-[#fafafa] no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.22] hover:bg-[#1a1a1f] active:scale-[0.98]"
+            className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[rgba(239,236,230,0.14)] bg-[#181816] px-4 text-[14px] font-medium text-[#efece6] no-underline transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(239,236,230,0.28)] hover:bg-[#22211e] active:scale-[0.98]"
           >
             <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
             Kembali ke galeri
@@ -113,8 +113,8 @@ export function BentoGallery({ category }: BentoGalleryProps) {
                   className={cn(
                     "inline-flex h-9 items-center rounded-[8px] border px-3 text-[13px] font-medium no-underline transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                     isCurrent
-                      ? "border-transparent bg-[#fafafa] text-[#09090b]"
-                      : "border-white/[0.10] bg-transparent text-[#9898a2] hover:border-white/[0.20] hover:bg-[#1a1a1f] hover:text-[#fafafa]"
+                      ? "border-[#d9a65e] bg-[#22211e] text-[#efece6]"
+                      : "border-[rgba(239,236,230,0.11)] bg-transparent text-[#b4aea4] hover:border-[rgba(239,236,230,0.24)] hover:bg-[#181816] hover:text-[#efece6]"
                   )}
                 >
                   {cat.title}
@@ -133,7 +133,7 @@ export function BentoGallery({ category }: BentoGalleryProps) {
                 ? { duration: 0 }
                 : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
             }
-            className="m-0 font-display text-[clamp(28px,4vw,44px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--g-fg)]"
+            className="m-0 font-normal text-[clamp(28px,4vw,44px)] leading-[1.12] tracking-[-0.015em] text-[#efece6]"
           >
             {category.title}
           </motion.h1>
@@ -146,14 +146,13 @@ export function BentoGallery({ category }: BentoGalleryProps) {
                 ? { duration: 0 }
                 : { duration: 0.36, delay: 0.05, ease: [0.22, 1, 0.36, 1] }
             }
-            className="m-0 mt-2 text-[14px] sm:text-[16px]"
-            style={{ color: "var(--cd)" }}
+            className="m-0 mt-2 text-[14px] text-[#b4aea4] sm:text-[16px]"
           >
             {category.desc}
           </motion.p>
 
           {items.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[13px]" style={{ color: "var(--g-muted)" }}>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[13px] text-[#969086]">
               <span>Klik foto untuk melihat besar · seret untuk menukar urutan</span>
               {isReordered && (
                 <button
@@ -162,7 +161,7 @@ export function BentoGallery({ category }: BentoGalleryProps) {
                     resetOrder();
                     setAnnouncement("Urutan foto dikembalikan ke susunan awal.");
                   }}
-                  className="inline-flex h-8 cursor-pointer items-center rounded-[8px] border border-white/[0.12] bg-transparent px-3 text-[12px] font-medium text-[var(--g-fg)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.22] hover:bg-[#1a1a1f] active:scale-[0.98]"
+                  className="inline-flex h-8 cursor-pointer items-center rounded-[8px] border border-[rgba(239,236,230,0.16)] bg-[#181816] px-3 text-[12px] font-medium text-[#efece6] transition-colors hover:border-[rgba(239,236,230,0.28)] hover:bg-[#22211e]"
                 >
                   Reset urutan
                 </button>

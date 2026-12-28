@@ -2,43 +2,42 @@ import type { ProfileData } from "@/types/portfolio";
 
 /**
  * Data profil utama situs.
- * Ganti teks berkurung [...] dan "Nama Kamu" dengan identitas asli Anda.
+ * Ganti nilai di berkas ini dan folder src/data/ dengan identitas asli Anda.
  */
 export const PROFILE: ProfileData = {
   name: "Nama Kamu",
-  siteTitle: "Nama Kamu — Portofolio",
+  brandLabel: "Nama Kamu",
+  siteTitle: "Nama Kamu — Buku Catatan Digital",
   siteDescription:
-    "Ruang personal bernuansa studio fotografer — kumpulan karya, foto, cerita perjalanan, dan musik yang menemani.",
-  loaderLabel: "Nama Kamu — Portofolio",
-  heroHeadline: "Merancang antarmuka web dan memotret cahaya kota",
-  heroLead:
-    "Ruang personal berisi karya web, catatan pengalaman kerja, dan seri foto arsitektur, alam, serta jalanan",
-  heroPrimaryCta: {
-    label: "Lihat karya",
-    href: "#karya",
+    "Ruang arsip personal berisi eksperimen antarmuka web, lembar kontak fotografi, catatan singkat, dan daftar putar.",
+  openingBefore: "Buku catatan",
+  openingAfter: "untuk antarmuka web, foto, dan esai",
+  openingInlinePhoto: "/images/gallery/arsitektur/01.jpg",
+  openingInlineAlt: "Tangga beton diterpa garis cahaya sore",
+  openingSubtext:
+    "Ruang arsip personal berisi eksperimen antarmuka, lembar kontak fotografi, catatan singkat, dan daftar putar yang menemani kerja sehari-hari",
+  openingPrimaryCta: {
+    label: "Buka arsip",
+    href: "#sorotan",
   },
-  heroSecondaryCta: {
-    label: "Kenali saya",
-    href: "#tentang",
+  openingSecondaryCta: {
+    label: "Lihat foto",
+    href: "#galeri",
   },
-  // Ganti dengan foto profil Anda di public/images/ (disarankan rasio 4:5)
   aboutPhoto: "/images/portrait.jpg",
   aboutPhotoAlt: "Potret studio bernuansa lampu kamar gelap dengan kamera analog",
-  aboutCaption: "Nama Kamu, [kotamu]",
+  aboutCaption: "Potret studio · Draf sampel",
   aboutHeading:
-    "Merancang dan membangun ruang digital yang rapi serta nyaman dinikmati",
+    "Ruang kerja tenang untuk antarmuka dan fotografi",
   aboutParagraphs: [
-    "Saya [profesi kamu] yang tinggal di [kotamu]. Mulai tertarik pada dunia digital sejak [tahun], dan sejak itu terus menikmati proses membuat tampilan yang sederhana, jernih, dan terasa personal.",
-    "Di luar layar, saya suka memotret. Foto arsitektur, lanskap berkabut, sudut jalanan malam, dan detail kecil di sekitar jadi cara saya melatih mata untuk melihat komposisi dan cahaya.",
+    "Saya seorang perancang dan pembangun antarmuka web yang menikmati ritme kerja pelan: membaca struktur sebelum memilih warna, dan menguji jarak sebelum menambah elemen baru. Di sini saya menyimpan eksperimen kecil, fragmen sistem desain, dan catatan proses agar tidak hilang di tumpukan berkas.",
+    "Di luar layar, kamera menjadi cara melatih pengamatan. Foto arsitektur brutalist, lembah berkabut, sudut jalanan selepas hujan, dan detail dedaunan membantu saya memahami bagaimana cahaya mengatur fokus mata.",
   ],
-  facts: [
-    { label: "Fokus", value: "Web, UI/UX, Fotografi" },
-    { label: "Alat favorit", value: "Figma, React, Tailwind" },
-    {
-      label: "Kontak",
-      value: "halo@emailkamu.com",
-      href: "mailto:halo@emailkamu.com",
-    },
-  ],
-  footerText: "© 2026 Nama Kamu · Dibuat dengan penuh perhatian",
+  email: "halo@emailkamu.com",
+  location: "Indonesia (ubah kota di src/data/profile.ts)",
+  focusSummary: "Antarmuka web, sistem desain, fotografi arsitektur & jalanan",
+  toolsSummary: "Figma, React, Next.js, kamera analog",
+  colophonNote:
+    "Seluruh nama, proyek, pengalaman, dan tulisan di situs ini adalah draf sampel. Ganti konten asli Anda langsung melalui folder src/data/.",
+  footerText: "© 2026 Nama Kamu · Draf ruang personal",
 };

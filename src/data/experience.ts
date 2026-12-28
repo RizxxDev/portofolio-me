@@ -1,45 +1,42 @@
 import type { ExperienceItem } from "@/types/portfolio";
 
 export const EXPERIENCE_HEADER = {
-  heading: "Tempat saya mahir dan tempat saya belajar",
+  heading: "Catatan perjalanan kerja",
 } as const;
 
 /**
- * Daftar jejak pengalaman & eksplorasi.
- * Ganti seluruh teks berkurung [...] dengan cerita asli Anda.
+ * Daftar riwayat peran & eksplorasi (draf sampel).
+ * Ganti dengan pengalaman kerja atau proyek nyata Anda.
  */
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "exp-1",
-    company: "Nama Perusahaan A",
+    period: "2025 – Sekarang",
     role: "Design Engineer",
-    period: "2025 - Sekarang",
-    logo: "",
-    tags: ["React", "Figma", "Design system", "Tailwind"],
-    highlight: "[Hal yang paling berkesan atau capaian utama di tempat ini]",
-    description:
-      "[Ceritakan secara singkat apa yang kamu kerjakan, eksplorasi yang dilakukan, dan pelajaran berharga selama berada di peran ini.]",
+    company: "Studio Produk Digital (sampel)",
+    focus: "Sistem desain, komponen antarmuka, dan kualitas interaksi web",
+    lesson:
+      "Menyatukan keputusan visual langsung di kode menghemat banyak bolak-balik dan membuat detail aksesibilitas terjaga sejak awal",
+    isSample: true,
   },
   {
     id: "exp-2",
-    company: "Nama Perusahaan B",
-    role: "Frontend Engineer + Designer",
-    period: "2023 - 2024, 1 tahun",
-    logo: "",
-    tags: ["React", "Next.js", "Figma", "CSS"],
-    highlight: "[Momen atau pencapaian favorit selama di peran ini]",
-    description:
-      "[Ceritakan tanggung jawab utama, kolaborasi tim, dan hasil yang paling kamu banggakan di sini.]",
+    period: "2023 – 2024",
+    role: "Frontend Engineer & Designer",
+    company: "Tim Produk Web (sampel)",
+    focus: "Halaman editorial, navigasi cepat, dan tata letak responsif",
+    lesson:
+      "Kejernihan struktur bacaan di layar kecil selalu menjadi ujian terbaik sebelum menyempurnakan layar lebar",
+    isSample: true,
   },
   {
     id: "exp-3",
-    company: "Nama Perusahaan C",
-    role: "Freelance Designer",
-    period: "2023, 5 bulan",
-    logo: "",
-    tags: ["Framer", "Motion design", "Visual design"],
-    highlight: "[Sorotan proyek atau pengalaman penting di sini]",
-    description:
-      "[Ceritakan proyek lepas yang kamu kerjakan dan bagaimana prosesnya membentuk gaya visualmu sekarang.]",
+    period: "2023",
+    role: "Desainer & Pengembang Lepas",
+    company: "Proyek Kolaborasi (sampel)",
+    focus: "Situs personal, katalog visual, dan arah tipografi",
+    lesson:
+      "Mendengarkan cerita pemilik karya lebih penting daripada memaksakan gaya visual yang sedang ramai",
+    isSample: true,
   },
 ];

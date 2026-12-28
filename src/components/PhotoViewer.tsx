@@ -190,7 +190,7 @@ export function PhotoViewer({
         >
           {/* Position counter */}
           <div
-            className="absolute top-4 left-4 z-[2] flex h-9 items-center rounded-[8px] border border-white/[0.09] px-3 text-[12px] font-medium tabular-nums"
+            className="absolute top-4 left-4 z-[2] flex h-9 items-center rounded-[8px] border border-[rgba(239,236,230,0.12)] px-3 text-[12px] font-medium tabular-nums"
             style={{
               backgroundColor: "var(--viewer-ctrl-bg)",
               color: "var(--viewer-ctrl-fg)",
@@ -204,7 +204,7 @@ export function PhotoViewer({
               type="button"
               onClick={goPrev}
               aria-label="Foto sebelumnya"
-              className="absolute left-4 z-[2] hidden h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-white/[0.09] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98] sm:grid"
+              className="absolute left-4 z-[2] hidden h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-[rgba(239,236,230,0.12)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(239,236,230,0.28)] hover:bg-[#22211e] active:scale-[0.98] sm:grid"
               style={{
                 backgroundColor: "var(--viewer-ctrl-bg)",
                 color: "var(--viewer-ctrl-fg)",
@@ -233,30 +233,30 @@ export function PhotoViewer({
             }}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative aspect-[16/9] max-h-[70vh] w-full max-w-[95%] cursor-pointer overflow-hidden rounded-[8px] border border-white/[0.09] sm:max-w-[80%] md:max-w-[768px]"
+            className="relative aspect-[16/9] max-h-[70vh] w-full max-w-[95%] cursor-pointer overflow-hidden rounded-[8px] border border-[rgba(239,236,230,0.12)] sm:max-w-[80%] md:max-w-[768px]"
             style={{
               background: isDarkStage
-                ? "linear-gradient(180deg, #27272c, #121215)"
+                ? "linear-gradient(180deg, #292825, #161614)"
                 : "linear-gradient(180deg, var(--tile-a), var(--tile-b))",
             }}
           >
             <ViewerStageMedia item={current} />
 
             <div
-              className="pointer-events-none absolute right-0 bottom-0 left-0 p-3 text-[#fafafa] sm:p-4"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 p-3 text-[#efece6] sm:p-4"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(9, 9, 11, 0.8), transparent)",
+                  "linear-gradient(to top, rgba(17, 17, 16, 0.85), transparent)",
               }}
             >
-              <h3 className="m-0 font-display text-[16px] font-medium leading-[1.3] sm:text-[18px]">
+              <h3 className="m-0 text-[16px] font-medium leading-[1.3] sm:text-[18px]">
                 {current.title}
               </h3>
-              <p className="m-0 mt-1 text-[13px] text-white/85 sm:text-[14px]">
+              <p className="m-0 mt-1 text-[13px] text-[#efece6]/85 sm:text-[14px]">
                 {current.desc}
               </p>
               {current.meta && (
-                <p className="m-0 mt-1 text-[12px] text-[#9898a2]">
+                <p className="m-0 mt-1 text-[12px] text-[#b4aea4]">
                   {current.meta}
                 </p>
               )}
@@ -268,7 +268,7 @@ export function PhotoViewer({
               type="button"
               onClick={goNext}
               aria-label="Foto berikutnya"
-              className="absolute right-4 z-[2] hidden h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-white/[0.09] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98] sm:grid"
+              className="absolute right-4 z-[2] hidden h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-[rgba(239,236,230,0.12)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(239,236,230,0.28)] hover:bg-[#22211e] active:scale-[0.98] sm:grid"
               style={{
                 backgroundColor: "var(--viewer-ctrl-bg)",
                 color: "var(--viewer-ctrl-fg)",
@@ -287,7 +287,7 @@ export function PhotoViewer({
             onClose();
           }}
           aria-label="Tutup"
-          className="absolute top-4 right-4 z-[3] grid h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-white/[0.09] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98]"
+          className="absolute top-4 right-4 z-[3] grid h-10 w-10 cursor-pointer place-items-center rounded-[8px] border border-[rgba(239,236,230,0.12)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(239,236,230,0.28)] hover:bg-[#22211e] active:scale-[0.98]"
           style={{
             backgroundColor: "var(--viewer-ctrl-bg)",
             color: "var(--viewer-ctrl-fg)",

@@ -1,147 +1,35 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T08:03:00.000Z",
-  "title": "Design System: Personal Web — Portofolio",
+  "generatedAt": "2026-12-28T11:30:00.000Z",
+  "title": "Design System: Monograf Arang Gelap (sentence)",
   "extensions": {
     "colorMeta": {
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#09090b",
-        "tonalRamp": ["#050506", "#09090b", "#141418", "#232329", "#3f3f46", "#71717a", "#a1a1aa", "#e4e4e7"]
-      },
-      "ink-raised": {
-        "role": "neutral",
-        "displayName": "Ink Raised",
-        "canonical": "#1c1c21",
-        "tonalRamp": ["#0c0c0f", "#141418", "#1c1c21", "#2b2b33", "#464652", "#747482", "#a8a8b5", "#e2e2ea"]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#fafafa",
-        "tonalRamp": ["#18181b", "#27272a", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#f4f4f5", "#fafafa"]
-      },
-      "ash": {
-        "role": "neutral",
-        "displayName": "Ash",
-        "canonical": "#a1a1aa",
-        "tonalRamp": ["#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#f4f4f5"]
-      },
-      "safelight-amber": {
-        "role": "primary",
-        "displayName": "Safelight Amber",
-        "canonical": "#ffcd75",
-        "tonalRamp": ["#3d2a08", "#6b4a0f", "#9e6f19", "#d49a2a", "#f2b84b", "#ffcd75", "#ffe0a6", "#fff2d6"]
-      },
-      "gallery-dark-bg": {
-        "role": "neutral",
-        "displayName": "Gallery Dark Ground",
-        "canonical": "#09090b",
-        "tonalRamp": ["#050506", "#09090b", "#141418", "#232329", "#3f3f46", "#71717a", "#a1a1aa", "#fafafa"]
-      }
+      "bg": { "role": "neutral", "displayName": "Charcoal Ground", "canonical": "#111110" },
+      "surface": { "role": "neutral", "displayName": "Archival Sheet", "canonical": "#181816" },
+      "raised": { "role": "neutral", "displayName": "Raised Control", "canonical": "#22211e" },
+      "fg": { "role": "neutral", "displayName": "Paper Ink", "canonical": "#efece6" },
+      "fg-secondary": { "role": "neutral", "displayName": "Warm Stone", "canonical": "#b4aea4" },
+      "fg-muted": { "role": "neutral", "displayName": "Archive Meta", "canonical": "#969086" },
+      "accent": { "role": "primary", "displayName": "Darkroom Ochre", "canonical": "#d9a65e" }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headline only (Bricolage Grotesque 700)." },
-      "headline": { "displayName": "Headline", "purpose": "Section headlines for Gallery and Category pages." },
-      "title": { "displayName": "Title", "purpose": "Timeline roles and category/social card titles." },
-      "body": { "displayName": "Body", "purpose": "Long-form paragraphs capped at 60-62ch in Inter 400." },
-      "label": { "displayName": "Label", "purpose": "Navigation links, pill buttons, tags, and metadata." }
+      "display": { "displayName": "Opening Sentence", "family": "Figtree", "weight": 400 },
+      "headline": { "displayName": "Section Title", "family": "Figtree", "weight": 400 },
+      "body": { "displayName": "Reading Body", "family": "Figtree", "weight": 400 },
+      "label": { "displayName": "Controls & Nav", "family": "Figtree", "weight": 500 }
     },
-    "shadows": [
-      { "name": "raised-top-highlight", "value": "inset 0 1px 0 rgba(255,255,255,0.08)", "purpose": "Tonal surface elevation without heavy drop shadows." }
-    ],
     "motion": [
-      { "name": "ease-unslop", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Single ease-out curve for entrances, shutter reveal, flip card, and viewer transitions." }
-    ],
-    "breakpoints": [
-      { "name": "cards-2col", "value": "600px" },
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "about-2col", "value": "900px" },
-      { "name": "hero-2col", "value": "960px" },
-      { "name": "cards-4col", "value": "980px" }
+      { "name": "ease-mono", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Single ease-out curve for drawer, slide preview, iris button, and gallery transitions." }
     ]
   },
-  "components": [
-    {
-      "name": "Primary Button",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "High-contrast solid #fafafa button on Ink ground with 10px control radius.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#karya\">Lihat karya</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; background: #fafafa; color: #09090b; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: #e4e4e7; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #ffcd75; outline-offset: 3px; }"
-    },
-    {
-      "name": "Ghost Button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Raised dark surface secondary button with hairline border and inset top highlight.",
-      "html": "<a class=\"ds-btn-ghost\" href=\"#tentang\">Kenali saya</a>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(250,250,250,0.09); background: #1a1a1f; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); color: #fafafa; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), border-color 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { background: #232329; border-color: rgba(250,250,250,0.18); }"
-    },
-    {
-      "name": "Floating Darkroom Navigation",
-      "kind": "nav",
-      "description": "Centered floating bar with nested 12px/8px radii and four scroll-spy anchor links.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#beranda\">Beranda</a><a href=\"#tentang\">Tentang</a><a href=\"#karya\">Karya</a><a href=\"#galeri\">Galeri</a></nav>",
-      "css": ".ds-nav { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(250,250,250,0.09); border-radius: 12px; background: rgba(18,18,21,0.88); backdrop-filter: blur(12px); } .ds-nav a { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: #c4c4cc; text-decoration: none; }"
-    },
-    {
-      "name": "Skill Tag",
-      "kind": "chip",
-      "refersTo": "tag",
-      "description": "Compact 6px-radius badge used inside the experience timeline and work showcase.",
-      "html": "<span class=\"ds-tag\">React</span>",
-      "css": ".ds-tag { display: inline-block; padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(250,250,250,0.08); background: #16161a; color: #c4c4cc; font-size: 12px; font-weight: 500; }"
-    },
-    {
-      "name": "Gallery Category Card",
-      "kind": "card",
-      "refersTo": "category-card",
-      "description": "320px full-bleed photographic card with 12px radius, hairline border, and bottom dark gradient scrim.",
-      "html": "<div class=\"ds-cat-card\"><div class=\"ds-cat-cap\"><p>7 foto</p><h3>Arsitektur</h3></div></div>",
-      "css": ".ds-cat-card { position: relative; width: 280px; height: 320px; border-radius: 12px; border: 1px solid rgba(250,250,250,0.09); overflow: hidden; background: linear-gradient(180deg, #27272c, #121215); color: #fafafa; transition: opacity 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms cubic-bezier(0.22,1,0.36,1); } .ds-cat-card:hover { border-color: rgba(250,250,250,0.24); }"
-    },
-    {
-      "name": "Social Flip Card",
-      "kind": "custom",
-      "refersTo": "flip-card",
-      "description": "256x320px 3D flip card on tonal surface gradient #17171b to #111114.",
-      "html": "<div class=\"ds-flip\"><div class=\"ds-flip-av\"></div><h3>Nama Kamu</h3><p>@usernamekamu</p></div>",
-      "css": ".ds-flip { width: 256px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; border-radius: 16px; border: 1px solid rgba(250,250,250,0.09); background: linear-gradient(180deg, #17171b, #111114); color: #fafafa; } .ds-flip-av { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 20px; border: 1px solid rgba(250,250,250,0.12); background: #1e1e24; } .ds-flip h3 { margin: 0; font-size: 20px; font-weight: 500; } .ds-flip p { margin: 4px 0 0; font-size: 14px; color: #9898a2; }"
-    }
-  ],
   "narrative": {
-    "northStar": "Studio Fotografer",
-    "overview": "Situs ini diperlakukan seperti ruang kerja seorang fotografer: ruangannya gelap supaya karya yang menyala, rapinya terasa dari jarak dan garis tipis, dan nuansa personalnya muncul lewat satu cahaya hangat kuning (safelight, lampu kamar gelap). Tidak ada dekorasi yang bersaing dengan foto dan teks. Hangat berasal dari satu aksen dan nada hitam yang tidak dingin, bukan dari warna yang ramai.",
+    "northStar": "Monograf Arang Gelap (sentence)",
+    "overview": "Buku catatan digital bergaya monograf malam: latar arang hangat #111110, tinta krem #efece6, tipografi tunggal Figtree ringan, dan aksen okre kamar gelap #d9a65e yang hemat.",
     "keyCharacteristics": [
-      "Latar hitam hangat dengan satu aksen kuning (#ffcd75) yang dipakai sangat hemat.",
-      "Judul bergaya display Bricolage Grotesque, isi Inter.",
-      "Garis tipis (hairline) dan kaca buram menggantikan bayangan tebal.",
-      "Satu momen gerak per bagian, bukan animasi di mana-mana.",
-      "Seluruh halaman—termasuk galeri dan halaman kategori—selaras dalam mode gelap (#09090b)."
-    ],
-    "rules": [
-      { "name": "The One Light Rule", "body": "Safelight Amber dipakai pada kurang dari 5% permukaan layar. Kelangkaannya yang membuatnya terasa seperti cahaya, bukan dekorasi.", "section": "colors" },
-      { "name": "The Warm Black Rule", "body": "Hitam tidak pernah murni #000 untuk permukaan besar; pakai Ink (#09090b) atau turunannya.", "section": "colors" },
-      { "name": "The No Shouting Rule", "body": "Tidak ada label huruf kapital dengan letter-spacing lebar. Hierarki dibangun dari ukuran, bobot, dan warna.", "section": "typography" },
-      { "name": "The Hairline First Rule", "body": "Pisahkan bagian dengan garis 1px Hairline sebelum memikirkan bayangan.", "section": "elevation" }
-    ],
-    "dos": [
-      "Do pakai Safelight Amber (#ffcd75) hanya untuk satu atau dua sentuhan per layar.",
-      "Do pisahkan bagian dengan garis 1px Hairline, bukan bayangan atau kotak tebal.",
-      "Do jaga seluruh situs—termasuk galeri, halaman kategori, dan penampil foto—tetap gelap konsisten (#09090b) di semua perangkat.",
-      "Do jaga satu momen gerak per bagian: tirai loading, parallax hero, foto terbuka di Tentang saya, garis timeline, kartu kategori, putaran flip.",
-      "Do hormati prefers-reduced-motion: parallax dimatikan, garis timeline terisi penuh, transisi nol.",
-      "Do beri cincin fokus Safelight Amber (2px, offset 3px) di setiap elemen interaktif."
-    ],
-    "donts": [
-      "Don't menambah kartu statistik, marquee keahlian, atau badge status ke hero.",
-      "Don't pakai teks gradasi di luar nama di hero dan judul halaman kategori (mengikuti komponen referensi).",
-      "Don't pakai huruf kapital berjarak lebar sebagai label.",
-      "Don't menumpuk kartu di dalam kartu atau menambahkan border tebal dan bayangan di bagian gelap.",
-      "Don't mengisi placeholder dengan klaim palsu; teks berkurung [...] dan angka contoh harus diganti dengan data nyata sebelum rilis."
+      "Pembukaan sentence dengan cuplikan foto interaktif di tengah jeda kalimat.",
+      "Tombol iris berbingkai radius 8px dengan kontras penuh saat hover/fokus.",
+      "Delapan bagian arsip berbeda termasuk spesimen langsung, lembar kontak asimetris, laci baca catatan, dan ruang dengar ringkas.",
+      "Label sampel transparan di src/data/ tanpa klaim atau angka palsu."
     ]
   }
 }

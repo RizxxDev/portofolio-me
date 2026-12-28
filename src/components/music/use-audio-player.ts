@@ -130,6 +130,17 @@ export function useAudioPlayer(tracks: TrackData[]) {
     [isPlaying, trackIndex, tracks]
   );
 
+  const selectTrack = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= tracks.length || index === trackIndex) return;
+      shouldResumeOnSwitchRef.current = isPlaying;
+      const nextTrackItem = tracks[index];
+      setTrackIndex(index);
+      setCurrentTime(nextTrackItem?.src ? 0 : (nextTrackItem?.initialTime ?? 0));
+    },
+    [isPlaying, trackIndex, tracks]
+  );
+
   const handleSeekInput = useCallback((value: number) => {
     isSeekingRef.current = true;
     setCurrentTime(value);
@@ -162,6 +173,7 @@ export function useAudioPlayer(tracks: TrackData[]) {
     togglePlay,
     prevTrack: () => switchTrack(-1),
     nextTrack: () => switchTrack(1),
+    selectTrack,
     handleSeekInput,
     handleSeekCommit,
     handleVolumeChange,

@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { PROFILE } from "@/data/profile";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const figtree = Figtree({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  variable: "--font-figtree",
   display: "swap",
 });
 
@@ -27,7 +20,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#09090b",
+  themeColor: "#111110",
 };
 
 export default function RootLayout({
@@ -36,12 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      className={`${bricolage.variable} ${inter.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-screen bg-[#09090b] text-[#fafafa] antialiased">
+    <html lang="id" className={figtree.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-[#111110] text-[#efece6] antialiased">
         <a href="#konten-utama" className="skip-link">
           Lewati ke konten utama
         </a>

@@ -90,7 +90,7 @@ export function ThumbnailDock({
         style={{
           transform: `translate(${dockOffset.x}px, ${dockOffset.y}px)`,
         }}
-        className="pointer-events-auto max-w-[94vw] cursor-grab touch-none rounded-[12px] border border-white/[0.10] bg-[rgba(18,18,21,0.92)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md active:cursor-grabbing"
+        className="pointer-events-auto max-w-[94vw] cursor-grab touch-none rounded-[12px] border border-[rgba(239,236,230,0.12)] bg-[rgba(24,24,22,0.94)] p-2 backdrop-blur-md active:cursor-grabbing"
       >
         <div className="flex items-center gap-2">
           {items.map((item, idx) => {
@@ -111,12 +111,12 @@ export function ThumbnailDock({
                 className={cn(
                   "dock-thumb relative h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-[6px] border p-0 sm:h-10 sm:w-10",
                   isSelected
-                    ? "dock-thumb-active border-[#ffcd75] ring-1 ring-[#ffcd75] opacity-100"
-                    : "border-white/[0.10] opacity-75 hover:border-white/[0.24] hover:opacity-100"
+                    ? "dock-thumb-active border-[#d9a65e] ring-1 ring-[#d9a65e] opacity-100"
+                    : "border-[rgba(239,236,230,0.12)] opacity-75 hover:border-[rgba(239,236,230,0.28)] hover:opacity-100"
                 )}
                 style={{
                   background: isDarkThumb
-                    ? "linear-gradient(180deg, #27272c, #121215)"
+                    ? "linear-gradient(180deg, #292825, #161614)"
                     : "linear-gradient(180deg, var(--tile-a), var(--tile-b))",
                 }}
               >

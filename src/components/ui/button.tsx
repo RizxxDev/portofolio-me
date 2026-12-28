@@ -3,21 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-[14px] font-medium transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] text-[14px] font-medium transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         solid:
-          "bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] active:scale-[0.98]",
+          "bg-[#efece6] text-[#111110] hover:bg-[#ded9ce] active:scale-[0.98]",
         ghost:
-          "border border-white/[0.09] bg-[#1a1a1f] text-[#fafafa] shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] hover:border-white/[0.18] hover:bg-[#232329] active:scale-[0.98]",
+          "border border-[rgba(239,236,230,0.12)] bg-[#181816] text-[#efece6] hover:border-[rgba(239,236,230,0.24)] hover:bg-[#22211e] active:scale-[0.98]",
         outlineGallery:
-          "border border-white/[0.12] bg-transparent text-[var(--g-fg)] hover:border-white/[0.22] hover:bg-[#1a1a1f] active:scale-[0.98]",
+          "border border-[rgba(239,236,230,0.16)] bg-transparent text-[var(--g-fg)] hover:border-[rgba(239,236,230,0.28)] hover:bg-[#181816] active:scale-[0.98]",
       },
       size: {
         default: "h-11 px-5 text-[14px]",
-        sm: "h-9 rounded-[8px] px-4 text-[14px]",
-        icon: "h-10 w-10 rounded-[8px] p-0",
+        sm: "h-9 px-4 text-[14px]",
+        icon: "h-10 w-10 p-0",
       },
     },
     defaultVariants: {
